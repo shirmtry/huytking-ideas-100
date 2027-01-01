@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { readFile, writeFile } from 'node:fs/promises';
 import { ideas } from '../data/ideas.mjs';
+import { releaseLocation } from '../src/model.mjs';
 const exec = promisify(execFile);
 const old = [
   ['huytking-diff-studio','So sánh văn bản và mã nguồn','Lập trình & giao diện','So sánh dòng, từ và ký tự; tải bản vá từ hai bản văn bản.'],
@@ -19,16 +20,21 @@ const releases = new Map(existing.map(item=>[item.slug,item]));
 const results = await Promise.all(selected.map(async slug=>{
   try {
     const brief = candidates.find(item=>item.slug===slug); if(!brief)throw Error('Unknown project');
+    const location = releaseLocation(slug), repository = location.repository;
     const gh = async args=>JSON.parse((await exec('gh',args,{encoding:'utf8',maxBuffer:2e6})).stdout);
-    const [repo,runs,branch] = await Promise.all([gh(['repo','view','shirmtry/'+slug,'--json','isPrivate,url']),gh(['api','repos/shirmtry/'+slug+'/actions/runs?branch=main&per_page=1']),gh(['api','repos/shirmtry/'+slug+'/branches/main'])]);
+    const [repo,runs,branch,deployments] = await Promise.all([gh(['repo','view','shirmtry/'+repository,'--json','isPrivate,url']),gh(['api','repos/shirmtry/'+repository+'/actions/runs?branch=main&per_page=1']),gh(['api','repos/shirmtry/'+repository+'/branches/main']),gh(['api','repos/shirmtry/'+repository+'/deployments?environment=github-pages&per_page=5'])]);
     if(repo.isPrivate) throw Error('Repository is private');
     const latest = runs.workflow_runs[0];
     if(!latest || latest.status!=='completed' || latest.conclusion!=='success' || latest.head_sha!==branch.commit.sha)throw Error('Latest CI has not succeeded at the public HEAD');
-    const website='https://shirmtry.github.io/'+slug+'/';
+    const deployment=deployments.find(item=>item.sha===branch.commit.sha && item.environment==='github-pages');
+    if(!deployment)throw Error('No Pages deployment matches the public HEAD');
+    const statuses=await gh(['api','repos/shirmtry/'+repository+'/deployments/'+deployment.id+'/statuses']);
+    if(statuses[0]?.state!=='success')throw Error('Pages deployment is not successful');
+    const website='https://shirmtry.github.io/'+location.path;
     const response=await fetch(website,{signal:AbortSignal.timeout(25000),redirect:'error'});
     if(response.status!==200)throw Error('Website returned '+response.status);
     const html=await response.text();if(!/<html[\s>]/i.test(html)||!/<title>/i.test(html))throw Error('Unexpected website response');
-    const record={...brief,status:'done',repo:repo.url,website,verifiedAt:new Date().toISOString(),commit:latest.head_sha,ciConclusion:latest.conclusion,ciUrl:latest.html_url,httpStatus:200};
+    const record={...brief,status:'done',repo:repo.url,website,verifiedAt:new Date().toISOString(),commit:latest.head_sha,ciConclusion:latest.conclusion,ciUrl:latest.html_url,httpStatus:200,deploymentConclusion:statuses[0].state,deploymentCommit:deployment.sha,deploymentId:deployment.id};
     return {slug,record};
   }catch(error){return {slug,error:error.message};}
 }));

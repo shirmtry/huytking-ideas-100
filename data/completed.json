@@ -8,11 +8,14 @@
     "status": "done",
     "repo": "https://github.com/shirmtry/huytking-diff-studio",
     "website": "https://shirmtry.github.io/huytking-diff-studio/",
-    "verifiedAt": "2027-01-01T05:37:18.824Z",
+    "verifiedAt": "2027-01-01T05:40:13.168Z",
     "commit": "10426c6b1b6ed51e0c979e4a678277eb7ced3798",
     "ciConclusion": "success",
     "ciUrl": "https://github.com/shirmtry/huytking-diff-studio/actions/runs/53092576766",
-    "httpStatus": 200
+    "httpStatus": 200,
+    "deploymentConclusion": "success",
+    "deploymentCommit": "10426c6b1b6ed51e0c979e4a678277eb7ced3798",
+    "deploymentId": 8999691367
   },
   {
     "slug": "huytking-mindmap",
@@ -23,11 +26,14 @@
     "status": "done",
     "repo": "https://github.com/shirmtry/huytking-mindmap",
     "website": "https://shirmtry.github.io/huytking-mindmap/",
-    "verifiedAt": "2027-01-01T05:37:18.802Z",
+    "verifiedAt": "2027-01-01T05:40:13.096Z",
     "commit": "9cc75d35a3a04b9a5546786349001f3f6c3e659c",
     "ciConclusion": "success",
     "ciUrl": "https://github.com/shirmtry/huytking-mindmap/actions/runs/53092713459",
-    "httpStatus": 200
+    "httpStatus": 200,
+    "deploymentConclusion": "success",
+    "deploymentCommit": "9cc75d35a3a04b9a5546786349001f3f6c3e659c",
+    "deploymentId": 8999708405
   },
   {
     "slug": "huytking-chart-studio",
@@ -38,11 +44,14 @@
     "status": "done",
     "repo": "https://github.com/shirmtry/huytking-chart-studio",
     "website": "https://shirmtry.github.io/huytking-chart-studio/",
-    "verifiedAt": "2027-01-01T05:37:18.906Z",
+    "verifiedAt": "2027-01-01T05:40:13.540Z",
     "commit": "66fc8e789b306b93c04292eb1f8b556cb45fa34c",
     "ciConclusion": "success",
     "ciUrl": "https://github.com/shirmtry/huytking-chart-studio/actions/runs/53092538864",
-    "httpStatus": 200
+    "httpStatus": 200,
+    "deploymentConclusion": "success",
+    "deploymentCommit": "66fc8e789b306b93c04292eb1f8b556cb45fa34c",
+    "deploymentId": 8999687427
   },
   {
     "slug": "huytking-palette-studio",
@@ -53,11 +62,14 @@
     "status": "done",
     "repo": "https://github.com/shirmtry/huytking-palette-studio",
     "website": "https://shirmtry.github.io/huytking-palette-studio/",
-    "verifiedAt": "2027-01-01T05:37:18.817Z",
+    "verifiedAt": "2027-01-01T05:40:13.357Z",
     "commit": "e4ebea00b6cdb7267bbf5cb5535b1713dcd766ba",
     "ciConclusion": "success",
     "ciUrl": "https://github.com/shirmtry/huytking-palette-studio/actions/runs/53093657348",
-    "httpStatus": 200
+    "httpStatus": 200,
+    "deploymentConclusion": "success",
+    "deploymentCommit": "e4ebea00b6cdb7267bbf5cb5535b1713dcd766ba",
+    "deploymentId": 8999819475
   },
   {
     "slug": "huytking-code-cards",
@@ -68,11 +80,14 @@
     "status": "done",
     "repo": "https://github.com/shirmtry/huytking-code-cards",
     "website": "https://shirmtry.github.io/huytking-code-cards/",
-    "verifiedAt": "2027-01-01T05:37:18.881Z",
+    "verifiedAt": "2027-01-01T05:40:13.250Z",
     "commit": "7d5c07220fff5a06ef40403935233736bc7eb365",
     "ciConclusion": "success",
     "ciUrl": "https://github.com/shirmtry/huytking-code-cards/actions/runs/53093560171",
-    "httpStatus": 200
+    "httpStatus": 200,
+    "deploymentConclusion": "success",
+    "deploymentCommit": "7d5c07220fff5a06ef40403935233736bc7eb365",
+    "deploymentId": 8999800087
   },
   {
     "slug": "huytking-pdf-toolbox",
@@ -83,11 +98,14 @@
     "status": "done",
     "repo": "https://github.com/shirmtry/huytking-pdf-toolbox",
     "website": "https://shirmtry.github.io/huytking-pdf-toolbox/",
-    "verifiedAt": "2027-01-01T05:37:18.819Z",
+    "verifiedAt": "2027-01-01T05:40:13.405Z",
     "commit": "15586e3eb3b8351c7fc08046bf52bdb93ea7bc68",
     "ciConclusion": "success",
     "ciUrl": "https://github.com/shirmtry/huytking-pdf-toolbox/actions/runs/53093870899",
-    "httpStatus": 200
+    "httpStatus": 200,
+    "deploymentConclusion": "success",
+    "deploymentCommit": "15586e3eb3b8351c7fc08046bf52bdb93ea7bc68",
+    "deploymentId": 8999836298
   },
   {
     "slug": "huytking-kanban",
@@ -98,10 +116,53 @@
     "status": "done",
     "repo": "https://github.com/shirmtry/huytking-kanban",
     "website": "https://shirmtry.github.io/huytking-kanban/",
-    "verifiedAt": "2027-01-01T05:37:18.838Z",
+    "verifiedAt": "2027-01-01T05:40:13.423Z",
     "commit": "e11f1b9d6c7478359010bfe2dd4464d34754c5be",
     "ciConclusion": "success",
     "ciUrl": "https://github.com/shirmtry/huytking-kanban/actions/runs/53090730944",
-    "httpStatus": 200
+    "httpStatus": 200,
+    "deploymentConclusion": "success",
+    "deploymentCommit": "e11f1b9d6c7478359010bfe2dd4464d34754c5be",
+    "deploymentId": 8999516994
+  },
+  {
+    "id": "IDEA-001",
+    "title": "Bàn phụ đề SRT / VTT",
+    "slug": "huytking-subtitle-studio",
+    "category": "Video & kể chuyện",
+    "summary": "Nhập phụ đề có sẵn, sửa câu và mốc thời gian, dịch toàn bộ timeline rồi xuất SRT hoặc VTT.",
+    "effort": "Nhỏ",
+    "status": "done",
+    "batch": "2027-01-01",
+    "repo": "https://github.com/shirmtry/huytking-subtitle-studio",
+    "website": "https://shirmtry.github.io/huytking-subtitle-studio/",
+    "verifiedAt": "2027-01-01T05:40:13.405Z",
+    "commit": "9c8e5285fcb9fbae927c42b9b36d0c39670d2d32",
+    "ciConclusion": "success",
+    "ciUrl": "https://github.com/shirmtry/huytking-subtitle-studio/actions/runs/53095384118",
+    "httpStatus": 200,
+    "deploymentConclusion": "success",
+    "deploymentCommit": "9c8e5285fcb9fbae927c42b9b36d0c39670d2d32",
+    "deploymentId": 8999999440
+  },
+  {
+    "id": "IDEA-002",
+    "title": "Bảng cảnh quay",
+    "slug": "huytking-shot-planner",
+    "category": "Video & kể chuyện",
+    "summary": "Lập từng cảnh với cỡ cảnh, địa điểm, đạo cụ và thời lượng; sắp xếp rồi in shot list cho buổi quay.",
+    "effort": "Nhỏ",
+    "status": "done",
+    "batch": "2027-01-01",
+    "repo": "https://github.com/shirmtry/huytking-shot-planner",
+    "website": "https://shirmtry.github.io/huytking-shot-planner/",
+    "verifiedAt": "2027-01-01T05:40:13.336Z",
+    "commit": "126b51d1841f05edb13e7b54a55ed9c01e46fdb2",
+    "ciConclusion": "success",
+    "ciUrl": "https://github.com/shirmtry/huytking-shot-planner/actions/runs/53095244792",
+    "httpStatus": 200,
+    "deploymentConclusion": "success",
+    "deploymentCommit": "126b51d1841f05edb13e7b54a55ed9c01e46fdb2",
+    "deploymentId": 8999979789
   }
 ]

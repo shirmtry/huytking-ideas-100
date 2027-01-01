@@ -16,9 +16,11 @@ Ba công cụ được chọn triển khai đầu tiên:
 | --- | --- | --- |
 | Bàn phụ đề SRT / VTT | [huytking-subtitle-studio](https://github.com/shirmtry/huytking-subtitle-studio) | [Mở công cụ](https://shirmtry.github.io/huytking-subtitle-studio/) |
 | Bảng cảnh quay | [huytking-shot-planner](https://github.com/shirmtry/huytking-shot-planner) | [Mở công cụ](https://shirmtry.github.io/huytking-shot-planner/) |
-| Tạo link chiến dịch UTM | [huytking-utm-builder](https://github.com/shirmtry/huytking-utm-builder) | [Mở công cụ](https://shirmtry.github.io/huytking-utm-builder/) |
+| Tạo link chiến dịch UTM | [tools/utm](tools/utm) | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/utm/) |
 
-Link được gắn nhãn hoàn thành trên bảng sau khi kiểm tra **repo public, CI thành công ở HEAD và website HTTP 200**. Các kiểm tra phản ánh thời điểm ghi trong dữ liệu; website không giám sát trạng thái liên tục. Unit và browser test của từng công cụ nằm ở repo riêng.
+Link được gắn nhãn hoàn thành trên bảng sau khi kiểm tra **repo public, CI và Pages deployment cùng thành công ở HEAD, website HTTP 200**. Các kiểm tra phản ánh thời điểm ghi trong dữ liệu; website không giám sát trạng thái liên tục. Unit và browser test của từng công cụ nằm cùng mã nguồn.
+
+GitHub giới hạn tạo repo sau các dự án đầu tiên của đợt này. Vì vậy UTM Builder được phát hành đầy đủ trong tools/utm của repo public này, với bản chạy tại /tools/utm/. CI chung chạy cả 17 bài kiểm tra lõi UTM và các luồng trình duyệt của công cụ. Bản nguồn độc lập ban đầu có commit d1a4688c5d365a438dbe61369ae7c43637f6280e; bản tích hợp đổi liên kết mã nguồn để trỏ đúng vị trí phát hành.
 
 ## 100 ý tưởng này khác gì danh sách cũ?
 
@@ -42,7 +44,7 @@ Mở http://127.0.0.1:4340. Bản chạy tĩnh nằm ở dist/. Website không c
 ## Cập nhật hàng chờ
 
 1. Sửa phạm vi ý tưởng trong data/ideas.mjs, giữ đủ 100 ID và slug duy nhất.
-2. Sau khi công cụ đã xuất bản, chạy lệnh dưới đây với slug tương ứng. Script chỉ ghi mục hoàn thành nếu repo public, CI hiện tại thành công và website trả HTTP 200.
+2. Sau khi công cụ đã xuất bản, chạy lệnh dưới đây với slug tương ứng. Script chỉ ghi mục hoàn thành nếu repo public, CI và bản deploy Pages khớp HEAD đều thành công, website trả HTTP 200. UTM dùng repo chứa bộ sưu tập; metadata ghi snapshot đã kiểm tra trước commit cập nhật tiến độ tiếp theo.
 
        node scripts/verify-releases.mjs huytking-subtitle-studio
 

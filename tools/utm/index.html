@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tạo link UTM hàng loạt, quản lý chiến dịch và xuất CSV. Miễn phí, chạy trong trình duyệt.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#172d2a">
+  <title>Gắn Link — UTM Builder · Huytking</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#builder">Đến công cụ</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="Gắn Link, trang chủ"><span class="brand-mark" aria-hidden="true">↗</span> GẮN LINK<span class="brand-dot">.</span></a>
+    <div class="header-right"><span class="private-badge"><span aria-hidden="true">●</span> Dữ liệu trên máy bạn</span><a class="source-link" href="https://github.com/shirmtry/huytking-ideas-100/tree/main/tools/utm" target="_blank" rel="noopener noreferrer">Mã nguồn ↗</a></div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">Huytking / Công cụ cho chiến dịch</p><h1 id="page-title">Mỗi đường link.<br><span>Một câu chuyện rõ ràng.</span></h1><p class="hero-copy">Gắn thông số UTM để biết lượt truy cập đến từ đâu.<br class="desktop-break"> Tạo cả bộ link, lưu gọn và sẵn sàng chia sẻ.</p></div>
+      <div class="hero-note" aria-label="Ba bước sử dụng"><span class="note-kicker">TỪ Ý TƯỞNG ĐẾN ĐƯỜNG LINK</span><ol><li><span>01</span> Dán URL đích</li><li><span>02</span> Đặt tên chiến dịch</li><li><span>03</span> Tạo, lưu và chia sẻ <b aria-hidden="true">↗</b></li></ol></div>
+    </section>
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <nav class="workspace-nav" aria-label="Các khu vực"><a class="active" href="#builder">01 / Tạo link</a><a href="#library">02 / Thư viện <span id="nav-count">0</span></a><span class="nav-note">Gọn gàng từ đầu chiến dịch.</span></nav>
+    <div class="workspace" id="builder">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="section-heading"><div><p class="eyebrow">BẮT ĐẦU TẠI ĐÂY</p><h2 id="form-title">Thông tin chiến dịch</h2></div><button class="text-button" type="button" id="demo">Thử ví dụ ↗</button></div>
+        <form id="campaign-form" novalidate>
+          <div class="field"><label for="urls">URL đích <span class="required">*</span></label><textarea id="urls" name="urls" rows="3" maxlength="1600000" required spellcheck="false" placeholder="https://example.com/san-pham&#10;https://example.com/bo-suu-tap" aria-describedby="urls-help"></textarea><p id="urls-help" class="hint">Một URL mỗi dòng · tối đa 100 URL · cần http:// hoặc https://</p></div>
+          <div class="field-grid">
+            <div class="field"><label for="source">Nguồn truy cập <span class="required">*</span></label><input id="source" name="source" maxlength="240" required placeholder="facebook" autocomplete="off" aria-describedby="source-help"><p class="hint" id="source-help">utm_source · đến từ nền tảng nào?</p></div>
+            <div class="field"><label for="medium">Kênh tiếp thị <span class="required">*</span></label><input id="medium" name="medium" maxlength="240" required list="medium-options" placeholder="social" autocomplete="off" aria-describedby="medium-help"><datalist id="medium-options"><option value="social"><option value="email"><option value="cpc"><option value="referral"><option value="display"></datalist><p class="hint" id="medium-help">utm_medium · loại kênh tiếp cận</p></div>
+          </div>
+          <div class="field"><label for="campaign">Tên chiến dịch <span class="required">*</span></label><input id="campaign" name="campaign" maxlength="240" required placeholder="ra_mat_mua_xuan" autocomplete="off" aria-describedby="campaign-help"><p class="hint" id="campaign-help">utm_campaign · dùng tên thống nhất cho cùng một chiến dịch</p></div>
+          <details class="optional-fields"><summary>Thêm từ khóa &amp; phiên bản nội dung <span>TÙY CHỌN</span></summary><div class="field-grid"><div class="field"><label for="term">Từ khóa</label><input id="term" name="term" maxlength="240" placeholder="ca_phe_rang_moc" autocomplete="off"><p class="hint">utm_term</p></div><div class="field"><label for="content">Phiên bản nội dung</label><input id="content" name="content" maxlength="240" placeholder="banner_a" autocomplete="off"><p class="hint">utm_content</p></div></div><p class="hint">Để trống sẽ xóa thông số term/content cũ trong URL.</p></details>
+          <div class="form-footer"><span><span class="required">*</span> Trường bắt buộc</span><button class="button primary" type="submit">Tạo đường link <span aria-hidden="true">↗</span></button></div>
+        </form>
+      </section>
+      <section class="panel output-panel" aria-labelledby="output-title">
+        <div class="section-heading"><div><p class="eyebrow">SẴN SÀNG LÊN SÓNG</p><h2 id="output-title">Link của bạn <span class="count" id="result-count">00</span></h2></div><span class="output-icon" aria-hidden="true">↗</span></div>
+        <div id="stale-note" class="stale-note" hidden>Thông tin đã thay đổi. Bấm “Tạo đường link” để cập nhật kết quả.</div>
+        <div id="empty-results" class="empty-results"><div class="link-orbit" aria-hidden="true"><span>↗</span></div><h3>Một chiến dịch tốt<br>bắt đầu bằng link rõ ràng.</h3><p>Điền thông tin bên trái hoặc thử ví dụ.<br>Kết quả sẽ xuất hiện ngay tại đây.</p><span class="tiny-label">KHÔNG CẦN ĐĂNG NHẬP / KHÔNG GỬI DỮ LIỆU ĐI</span></div>
+        <div id="results" class="results" aria-live="polite"></div>
+        <div id="result-actions" class="result-actions" hidden><button class="button primary" id="save-all" type="button">Lưu vào thư viện</button><button class="button secondary" id="copy-all" type="button">Copy tất cả</button><button class="text-button" id="export-results" type="button">Tải CSV ↓</button></div>
+        <aside class="tip"><span class="tip-symbol" aria-hidden="true">i</span><p><strong>Đặt tên có chủ đích.</strong> UTM phân biệt chữ hoa, chữ thường. Chọn một cách viết và dùng xuyên suốt. Các tham số khác cùng phần # trong URL được giữ lại.</p></aside>
+      </section>
+    </div>
+    <section class="panel library" id="library" aria-labelledby="library-title">
+      <div class="library-heading"><div><p class="eyebrow">GỌN GÀNG CHO LẦN SAU</p><h2 id="library-title">Thư viện đường link <span class="count" id="library-count">0</span></h2></div><div class="library-tools"><button class="button small secondary" id="import-json" type="button">Nhập JSON ↑</button><input type="file" id="import-file" accept=".json,application/json" hidden><button class="button small secondary" id="export-json" type="button" disabled>Sao lưu JSON ↓</button><button class="button small dark" id="export-library" type="button" disabled>Xuất CSV ↓</button></div></div>
+      <div class="library-search"><label for="search">Tìm link đã lưu</label><input id="search" type="search" placeholder="Tên chiến dịch, nguồn hoặc URL…" autocomplete="off"><span id="filter-count" aria-live="polite"></span></div>
+      <div id="library-empty" class="library-empty"><span aria-hidden="true">↗</span><div><h3>Chưa có đường link nào.</h3><p>Tạo link rồi lưu lại để gom chiến dịch về một nơi.</p></div></div>
+      <div id="saved-links" class="saved-links"></div>
+      <div id="undo-bar" class="undo-bar" hidden><span>Đã xóa một link.</span><button class="text-button" id="undo-delete" type="button">Hoàn tác</button></div>
+      <p class="library-footnote">Lưu tối đa 500 link trong trình duyệt này. Dữ liệu có thể mất khi xóa dữ liệu duyệt web; hãy tải bản sao JSON để giữ lại.</p>
+    </section>
+    <section class="guide" aria-labelledby="guide-title"><h2 id="guide-title">Đọc nhanh một link UTM</h2><div class="guide-grid"><article><span>01 / SOURCE</span><h3>Họ đến từ đâu?</h3><p>Tên nền tảng, đối tác hoặc bản tin: facebook, newsletter, partner_a.</p></article><article><span>02 / MEDIUM</span><h3>Qua kênh nào?</h3><p>Nhóm hoạt động tiếp thị: social, email, cpc, referral.</p></article><article><span>03 / CAMPAIGN</span><h3>Vì chiến dịch gì?</h3><p>Tên đủ rõ để nhận ra khi xem báo cáo: ra_mat_mua_xuan.</p></article></div></section>
+  </main>
+  <footer class="site-footer wrap"><span>GẮN LINK<span class="brand-dot">.</span> <small>Một công cụ của Huytking</small></span><p>Tạo link tại chỗ · Không rút gọn URL · Không tự thu thập lượt click</p></footer>
+</body>
+</html>

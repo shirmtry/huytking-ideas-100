@@ -4,11 +4,19 @@ export function publicLink(value, kind) {
   try {
     const url = new URL(value);
     if (url.protocol !== 'https:' || url.username || url.password || url.port || url.search || url.hash) return null;
-    const pattern = kind === 'repo' ? /^\/shirmtry\/[a-zA-Z0-9_-]+\/?$/ : /^\/[a-zA-Z0-9_-]+\/$/;
+    const pattern = kind === 'repo' ? /^\/shirmtry\/[a-zA-Z0-9_-]+\/?$/ : /^\/(?:[a-zA-Z0-9_-]+\/)+$/;
     return url.hostname === (kind === 'repo' ? 'github.com' : 'shirmtry.github.io') && pattern.test(url.pathname) ? url.href : null;
   } catch { return null; }
 }
-export function isReleased(item) { return Boolean(item.verifiedAt && item.commit && item.ciConclusion === 'success' && publicLink(item.repo, 'repo') && publicLink(item.website, 'site')); }
+export function releaseLocation(slug) {
+  if (slug === 'huytking-utm-builder') return { repository: 'huytking-ideas-100', path: 'huytking-ideas-100/tools/utm/' };
+  return { repository: slug, path: slug + '/' };
+}
+export function isReleased(item) {
+  if (!item || !/^[a-z0-9-]+$/.test(item.slug || '') || !/^[a-f0-9]{40}$/i.test(item.commit || '') || !Number.isFinite(Date.parse(item.verifiedAt || ''))) return false;
+  const location = releaseLocation(item.slug);
+  return item.httpStatus === 200 && item.ciConclusion === 'success' && item.deploymentConclusion === 'success' && item.deploymentCommit === item.commit && publicLink(item.repo, 'repo') === 'https://github.com/shirmtry/' + location.repository && publicLink(item.website, 'site') === 'https://shirmtry.github.io/' + location.path;
+}
 export function pendingIdeas(ideas, completed) { const done = new Set(completed.filter(isReleased).map(item => item.slug)); return ideas.filter(item => !done.has(item.slug)); }
 export function selectItems(items, { query = '', category = '', savedOnly = false, saved = [] } = {}) {
   const terms = fold(query).trim().split(/\s+/).filter(Boolean);

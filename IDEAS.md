@@ -4,13 +4,17 @@ Danh sách tự biên soạn. Các mục đã xuất bản được rút khỏi 
 
 ## Video & kể chuyện
 
-- **IDEA-001 — Bàn phụ đề SRT / VTT** (Đang xây)
+- **IDEA-001 — Bàn phụ đề SRT / VTT** (Đã xong)
   Nhập phụ đề có sẵn, sửa câu và mốc thời gian, dịch toàn bộ timeline rồi xuất SRT hoặc VTT.
   Repo dự kiến: huytking-subtitle-studio
+  Repo public: https://github.com/shirmtry/huytking-subtitle-studio
+  Website: https://shirmtry.github.io/huytking-subtitle-studio/
 
-- **IDEA-002 — Bảng cảnh quay** (Đang xây)
+- **IDEA-002 — Bảng cảnh quay** (Đã xong)
   Lập từng cảnh với cỡ cảnh, địa điểm, đạo cụ và thời lượng; sắp xếp rồi in shot list cho buổi quay.
   Repo dự kiến: huytking-shot-planner
+  Repo public: https://github.com/shirmtry/huytking-shot-planner
+  Website: https://shirmtry.github.io/huytking-shot-planner/
 
 - **IDEA-003 — Máy nhắc lời trong trình duyệt** (Hàng chờ)
   Cuộn kịch bản theo tốc độ tùy chỉnh, đảo gương và điều khiển bằng phím trong chế độ trình chiếu.
