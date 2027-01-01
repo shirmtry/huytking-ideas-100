@@ -1,0 +1,14 @@
+import { execFileSync } from 'node:child_process';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+const legacyRoot = process.argv[2];
+if (!legacyRoot) throw Error('Pass the path to the legacy github-100 directory');
+const repos = JSON.parse(execFileSync('gh', ['repo', 'list', 'shirmtry', '--limit', '1000', '--json', 'name,isPrivate'], { encoding: 'utf8' })).filter(repo => !repo.isPrivate).map(repo => repo.name);
+const directories = (await readdir(legacyRoot, { withFileTypes: true })).filter(entry => entry.isDirectory() && !entry.name.startsWith('_') && !entry.name.startsWith('.')).map(entry => entry.name);
+const progress = await readFile(join(legacyRoot,'PROGRESS.md'),'utf8');
+const listed = [...progress.matchAll(/^\|\s*\d+\s*\|\s*([a-z0-9-]+)\s*\|/gm)].map(match=>match[1]);
+const legacy = [...new Set([...directories,...listed])];
+const batchRepos = ['huytking-ideas-100','huytking-subtitle-studio','huytking-shot-planner','huytking-utm-builder'];
+const slugs = [...new Set([...legacy,...repos].filter(slug => !batchRepos.includes(slug)))].sort();
+await writeFile('data/exclusions.json', JSON.stringify({ capturedAt: new Date().toISOString(), legacyTopicCount:legacy.length, sources: ['Legacy generated project directory names and PROGRESS.md', 'GitHub public repository names for shirmtry before this batch'], note: 'Name exclusions only; project briefs also reviewed manually for functional overlap. New batch repos excluded from this historical list.', slugs }, null, 2) + '\n');
+console.log('Captured ' + legacy.length + ' legacy topics and ' + repos.length + ' public repository names; ' + slugs.length + ' unique exclusions.');
