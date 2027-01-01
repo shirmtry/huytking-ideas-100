@@ -1,60 +1,59 @@
-# 100 hướng mới · HUYTKING
+# HUYTKING · Từ ý tưởng đến công cụ dùng được
 
-Một sổ ý tưởng có thể dùng ngay: **100 ý tưởng công cụ mới trong 10 nhóm**, mỗi ý tưởng có phạm vi bản đầu, quy mô ước tính và tên repo dự kiến. Tìm kiếm tiếng Việt không dấu, lọc nhóm, lưu ý tưởng trên thiết bị và xuất CSV của đúng danh sách đang xem.
+Một bàn làm việc cho người làm nội dung: sửa phụ đề, lên cảnh quay, đọc kịch bản trước ống kính, theo dõi B-roll, chuẩn bị phỏng vấn và bàn giao link chiến dịch. Mở trình duyệt là làm được; không cần tài khoản.
 
-**Website:** https://shirmtry.github.io/huytking-ideas-100/
+**[Mở bàn công cụ và bảng 100 ý tưởng](https://shirmtry.github.io/huytking-ideas-100/)**
 
-**Danh sách đọc trên GitHub:** [IDEAS.md](IDEAS.md)
+| Công cụ | Công việc | Bản chạy | Mã nguồn |
+| --- | --- | --- | --- |
+| Phụ đề SRT / VTT | Sửa lời, chỉnh và dịch mốc giờ, hoàn tác / làm lại, xuất SRT hoặc VTT | [Mở phụ đề](https://shirmtry.github.io/huytking-subtitle-studio/) | [Repo](https://github.com/shirmtry/huytking-subtitle-studio) |
+| Bảng cảnh quay | Ghi cỡ cảnh, địa điểm, đạo cụ, thời lượng; sắp xếp và in shot list | [Mở cảnh quay](https://shirmtry.github.io/huytking-shot-planner/) | [Repo](https://github.com/shirmtry/huytking-shot-planner) |
+| Máy nhắc lời | Cuộn kịch bản, chỉnh tốc độ, đảo gương và trình chiếu | [Mở nhắc lời](https://shirmtry.github.io/huytking-ideas-100/tools/teleprompter/) | [Code](tools/teleprompter) |
+| Danh sách B-roll | Gom cảnh minh họa theo địa điểm, đánh dấu đã quay và xuất danh sách | [Mở B-roll](https://shirmtry.github.io/huytking-ideas-100/tools/broll/) | [Code](tools/broll) |
+| Thẻ phỏng vấn | Chia câu hỏi theo vòng, ghi câu hỏi tiếp nối và in thẻ | [Mở phỏng vấn](https://shirmtry.github.io/huytking-ideas-100/tools/interview/) | [Code](tools/interview) |
+| Link chiến dịch UTM | Giữ query/hash, tạo link theo lô, lưu thư viện và xuất CSV | [Mở UTM](https://shirmtry.github.io/huytking-ideas-100/tools/utm/) | [Code](tools/utm) |
 
-Đợt triển khai đầu: **3/100 ý tưởng mới đã hoàn thành, 97 mục còn trong hàng chờ**. Mục “Đã xong” có thêm 7 công cụ đã xuất bản từ trước, tổng cộng 10 link công cụ đã được xác minh. Toàn bộ 100 brief vẫn nằm trong IDEAS.md để tra cứu.
+## Làm việc và giữ dữ liệu
 
-## Theo dõi tiến độ
+Nội dung được xử lý tại trình duyệt, có bản sao JSON để chuyển thiết bị. Tự lưu phụ thuộc quyền lưu trữ của trình duyệt; khi không lưu được, giao diện thông báo để bạn tải bản sao trước khi đóng trang. Các công cụ dùng chung repo lưu bằng khóa riêng. Không có đồng bộ tài khoản giữa các máy.
 
-“Hàng chờ” tự loại các mục đã được xác minh xuất bản. “Đã xong” giữ link repo public và website, cùng commit, thời điểm kiểm tra và kết quả CI trong [data/completed.json](data/completed.json). Danh sách này gồm các công cụ từ đợt trước và công cụ mới của đợt 100 ý tưởng; các công cụ cũ không tính vào 100 ý tưởng mới.
+Máy nhắc lời có chế độ trình chiếu trong cửa sổ khi trình duyệt không cho toàn màn hình; tốc độ tính bằng pixel/giây. B-roll và thẻ phỏng vấn có bố cục in riêng; dùng In để in giấy hoặc lưu PDF. Mẫu đi kèm là nội dung minh họa tự biên soạn.
 
-Ba công cụ được chọn triển khai đầu tiên:
+## Bảng 100 ý tưởng
 
-| Công cụ | Repo | Website |
-| --- | --- | --- |
-| Bàn phụ đề SRT / VTT | [huytking-subtitle-studio](https://github.com/shirmtry/huytking-subtitle-studio) | [Mở công cụ](https://shirmtry.github.io/huytking-subtitle-studio/) |
-| Bảng cảnh quay | [huytking-shot-planner](https://github.com/shirmtry/huytking-shot-planner) | [Mở công cụ](https://shirmtry.github.io/huytking-shot-planner/) |
-| Tạo link chiến dịch UTM | [tools/utm](tools/utm) | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/utm/) |
+[IDEAS.md](IDEAS.md) giữ đủ 100 brief trong 10 nhóm. Bảng web hỗ trợ tìm tiếng Việt không dấu, lọc nhóm, lưu ý tưởng trên thiết bị, xuất CSV của danh sách đang xem và giữ bộ lọc trong địa chỉ trang. Khi clipboard bị chặn, brief vẫn mở ra để chọn và sao chép thủ công.
 
-Link được gắn nhãn hoàn thành trên bảng sau khi kiểm tra **repo public, CI và Pages deployment cùng thành công ở HEAD, website HTTP 200**. Các kiểm tra phản ánh thời điểm ghi trong dữ liệu; website không giám sát trạng thái liên tục. Unit và browser test của từng công cụ nằm cùng mã nguồn.
+Hàng chờ loại những ý tưởng có bản phát hành đã được xác minh. Tab “Đã xong” gồm công cụ mới và bảy công cụ từ đợt trước; tiến độ đợt 100 ý tưởng được đếm riêng. [data/completed.json](data/completed.json) ghi commit, CI, deployment Pages và thời điểm kiểm tra HTTP. Đây là kết quả ở thời điểm xác minh, không phải giám sát liên tục.
 
-GitHub giới hạn tạo repo sau các dự án đầu tiên của đợt này. Vì vậy UTM Builder được phát hành đầy đủ trong tools/utm của repo public này, với bản chạy tại /tools/utm/. CI chung chạy cả 17 bài kiểm tra lõi UTM và các luồng trình duyệt của công cụ. Bản nguồn độc lập ban đầu có commit d1a4688c5d365a438dbe61369ae7c43637f6280e; bản tích hợp đổi liên kết mã nguồn để trỏ đúng vị trí phát hành.
+[data/exclusions.json](data/exclusions.json) ghi danh sách dự án cũ được đối chiếu để tránh lặp tên. Các khung ZIP, Focus Desk, Regex và Flashcards của Open Lab trước chưa được gắn nhãn hoàn thành. Nhỏ / Vừa / Lớn là ước tính cho phạm vi bản đầu.
 
-## 100 ý tưởng này khác gì danh sách cũ?
+## Chạy tại máy
 
-Ý tưởng được tự biên soạn theo nhu cầu cụ thể. [data/exclusions.json](data/exclusions.json) ghi tên 87 chủ đề cũ trong github-100 và các repo public có trước đợt này để tránh lặp lại tên; phạm vi từng ý tưởng cũng được đối chiếu thủ công. Đây là danh sách đề xuất mới cho bộ dự án này, không phải tuyên bố chưa từng có sản phẩm tương tự trên thế giới.
+Cần Node.js 24. Từ thư mục gốc repo:
 
-Bảy công cụ đã xuất bản từ trước được chuyển vào mục hoàn thành. Bốn khung Open Lab cũ (ZIP, Focus Desk, Regex và Flashcards) vẫn giữ tại thư mục gốc của đợt trước; chúng chưa được đánh dấu hoàn thành hoặc tính vào 100 ý tưởng mới.
+```powershell
+npm ci
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+npm start
+```
 
-## Chạy và kiểm tra
+Mở `http://127.0.0.1:4340`. Bản tĩnh tại `dist/` gồm dashboard và bốn công cụ trong `tools/`. Giao diện không cần CDN hay thư viện runtime. Playwright chỉ dùng khi kiểm thử.
 
-Node.js 24, PowerShell:
+CI kiểm tra dữ liệu, logic từng công cụ, build và các luồng trình duyệt trên máy tính / điện thoại trước khi triển khai Pages. Repo phụ đề và cảnh quay có CI riêng.
 
-    npm ci
-    npm test
-    npm run build
-    npx playwright install chromium
-    npm run test:e2e
-    npm start
+## Cập nhật tiến độ
 
-Mở http://127.0.0.1:4340. Bản chạy tĩnh nằm ở dist/. Website không có thư viện chạy kèm, CDN hoặc tài khoản bắt buộc. Playwright chỉ dùng trong kiểm thử.
+1. Sửa `data/ideas.mjs`, giữ 100 ID và slug duy nhất.
+2. Công cụ tích hợp cần có vị trí trong `integratedTools` ở `src/model.mjs`, cùng thư mục có `scripts/build.mjs` và kiểm thử.
+3. Kiểm thử, commit và push mã nguồn. Sau khi CI và Pages thành công tại commit đó, xác minh các slug:
 
-## Cập nhật hàng chờ
+   ```powershell
+   node scripts/verify-releases.mjs teleprompter-desk broll-checklist interview-cue-cards huytking-utm-builder
+   ```
 
-1. Sửa phạm vi ý tưởng trong data/ideas.mjs, giữ đủ 100 ID và slug duy nhất.
-2. Sau khi công cụ đã xuất bản, chạy lệnh dưới đây với slug tương ứng. Script chỉ ghi mục hoàn thành nếu repo public, CI và bản deploy Pages khớp HEAD đều thành công, website trả HTTP 200. UTM dùng repo chứa bộ sưu tập; metadata ghi snapshot đã kiểm tra trước commit cập nhật tiến độ tiếp theo.
+4. Chạy lại test, build để cập nhật `IDEAS.md`, rồi commit/push bản ghi tiến độ. Script chỉ ghi hoàn thành nếu repo public, CI thành công tại HEAD, deployment khớp commit và website trả HTTP 200. Công cụ chung repo ghi commit đã kiểm tra trước commit cập nhật dữ liệu tiếp theo.
 
-       node scripts/verify-releases.mjs huytking-subtitle-studio
-
-3. Chạy npm test, npm run build và npm run test:e2e. Build cập nhật IDEAS.md và dữ liệu JSON dùng trên website.
-4. Commit các thay đổi có ý nghĩa rồi push. GitHub Actions kiểm thử trước khi triển khai Pages.
-
-Tiến độ chia sẻ qua commit; dấu lưu ý tưởng thuộc trình duyệt của mỗi người. Khi localStorage không khả dụng, dấu lưu chỉ tồn tại trong phiên và giao diện thông báo rõ. Xuất CSV bảo toàn dấu tiếng Việt, dấu xuống dòng và vô hiệu tiền tố công thức bảng tính thông dụng.
-
-Nguồn dữ liệu nằm trong Git, không có dịch vụ đồng bộ nhiều người hoặc cơ chế cập nhật tiến độ từ trình duyệt. Quy mô Nhỏ / Vừa / Lớn là ước tính để chọn việc, chưa phải cam kết thời gian. Kiểm tra HTTP và CI xác nhận việc xuất bản; không thay thế kiểm thử đầy đủ của từng ứng dụng.
-
-MIT · HUYTKING · 01/01/2027
+MIT · HUYTKING

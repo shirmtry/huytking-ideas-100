@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { defaults, validateProject, serialize, wordCount, advance, safeName } from '../src/core.mjs';
+test('project backup round trips Vietnamese text and settings', () => { const p = { ...defaults, title: 'Chuyện hôm nay', text: 'Xin chào!\n\nCảm ơn.', mirror: true, speed: 95 }; assert.deepEqual(validateProject(JSON.parse(serialize(p))), p); });
+test('imports normalize line endings and fill missing settings', () => { assert.deepEqual(validateProject({ text: 'a\r\nb\rc' }), { ...defaults, text: 'a\nb\nc' }); });
+test('malformed or oversized backups cannot replace current data', () => { for (const input of [null, [], {}, { text: 7 }, { text: 'x'.repeat(200001) }, { text: '', speed: NaN }, { text: '', speed: 300 }, { text: '', fontSize: '48' }, { text: '', lineHeight: 0 }, { text: '', mirror: 'false' }, { text: '', title: 'x'.repeat(121) }, { text: '', format: 'another-app', version: 1 }, { text: '', format: 'huytking-teleprompter', version: 2 }]) assert.throws(() => validateProject(input)); });
+test('time based scrolling is bounded and does not jump after a suspended tab', () => { assert.equal(advance(10, 45, 1/60, 100), 10.75); assert.equal(advance(98, 45, .1, 100), 100); assert.equal(advance(0, 45, 120, 1000), 4.5); assert.equal(advance(4, 45, -10, 100), 4); assert.equal(advance(4, 45, .1, -2), 0); });
+test('word count handles empty and multiline scripts and filenames are safe', () => { assert.equal(wordCount(' \n '), 0); assert.equal(wordCount('Xin chào\n\nViệt Nam'), 4); assert.equal(safeName('bài: một/tập?.'), 'bài- một-tập-'); assert.equal(safeName('...'), 'kich-ban'); });

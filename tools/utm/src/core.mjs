@@ -82,7 +82,7 @@ export function validateRecords(records) {
 export function importLibrary(text, existing = []) {
   if (typeof text !== 'string' || text.length > 10_000_000) throw new Error('Tệp quá lớn hoặc không phải văn bản. Giới hạn 10 MB.');
   let payload;
-  try { payload = JSON.parse(text); } catch { throw new Error('Tệp không phải JSON hợp lệ. Chọn tệp sao lưu từ công cụ này.'); }
+  try { payload = JSON.parse(text.replace(/^\ufeff/u, '')); } catch { throw new Error('Tệp không phải JSON hợp lệ. Chọn tệp sao lưu từ công cụ này.'); }
   if (!payload || payload.version !== 1) throw new Error('Phiên bản tệp chưa được hỗ trợ. Cần tệp sao lưu version 1.');
   const incoming = validateRecords(payload.links);
   const current = validateRecords(existing);

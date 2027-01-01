@@ -34,6 +34,17 @@ try {
   assert.equal(await page.locator('#library-count').textContent(), '2');
   await page.reload();
   assert.equal(await page.locator('.saved-card').count(), 2);
+  const otherTab = await context.newPage();
+  await otherTab.goto(base);
+  await otherTab.locator('#demo').click();
+  await otherTab.locator('#source').fill('second-tab');
+  await otherTab.getByRole('button', { name: 'Tạo đường link' }).click();
+  await otherTab.locator('#save-all').click();
+  await page.waitForFunction(() => document.getElementById('library-count').textContent === '4');
+  await otherTab.locator('.delete-button').first().click();
+  await otherTab.locator('.delete-button').first().click();
+  await page.waitForFunction(() => document.getElementById('library-count').textContent === '2');
+  await otherTab.close();
   await page.locator('#search').fill('newsletter');
   assert.equal(await page.locator('.saved-card').count(), 2);
   await page.locator('#search').fill('nothing-matches-this');

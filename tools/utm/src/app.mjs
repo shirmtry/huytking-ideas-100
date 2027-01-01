@@ -6,6 +6,7 @@ let library = [];
 let generated = [];
 let stale = false;
 let lastDeleted = null;
+let storageSnapshot = null;
 
 function node(tag, className, text) {
   const element = document.createElement(tag);
@@ -30,9 +31,25 @@ function showError(error) {
 
 function persist(next) {
   const checked = validateRecords(next);
-  try { localStorage.setItem(STORAGE_KEY, exportLibrary(checked)); }
+  let current;
+  try { current = localStorage.getItem(STORAGE_KEY); }
   catch { throw new Error('Không lưu được trên trình duyệt. Kiểm tra quyền lưu trữ hoặc dung lượng. Dữ liệu hiện có vẫn giữ nguyên; bạn có thể tải CSV hoặc JSON.'); }
+  if (current !== storageSnapshot) {
+    syncLibrary(current);
+    throw new Error('Thư viện vừa thay đổi ở tab khác. Danh sách đã được cập nhật; hãy thực hiện lại thao tác để giữ các link mới.');
+  }
+  const serialized = exportLibrary(checked);
+  try { localStorage.setItem(STORAGE_KEY, serialized); }
+  catch { throw new Error('Không lưu được trên trình duyệt. Kiểm tra quyền lưu trữ hoặc dung lượng. Dữ liệu hiện có vẫn giữ nguyên; bạn có thể tải CSV hoặc JSON.'); }
+  storageSnapshot = serialized;
   library = checked;
+  renderLibrary();
+}
+
+function syncLibrary(serialized) {
+  const checked = serialized === null ? [] : importLibrary(serialized).links;
+  library = checked;
+  storageSnapshot = serialized;
   renderLibrary();
 }
 
@@ -257,7 +274,17 @@ $('undo-delete').addEventListener('click', () => {
 try {
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored !== null) library = importLibrary(stored).links;
+  storageSnapshot = stored;
 } catch (error) {
-  showError(new Error('Không đọc được thư viện: ' + error.message + ' Hãy nhập bản sao JSON nếu có. Bản lưu cũ chưa bị ghi đè; thao tác lưu tiếp theo sẽ tạo thư viện mới.'));
+  showError(new Error('Không đọc được thư viện: ' + error.message + ' Bản lưu cũ được giữ lại. Hãy sao chép dữ liệu cần giữ rồi xóa dữ liệu hỏng trong cài đặt trình duyệt trước khi nhập bản sao JSON hoặc lưu tiếp.'));
 }
 renderLibrary();
+window.addEventListener('storage', (event) => {
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
+  try {
+    syncLibrary(event.key === null ? null : event.newValue);
+    announce('Thư viện đã cập nhật từ tab khác.');
+  } catch (error) {
+    showError(new Error('Bản lưu từ tab khác chưa hợp lệ: ' + error.message + ' Dữ liệu đang xem vẫn được giữ lại.'));
+  }
+});

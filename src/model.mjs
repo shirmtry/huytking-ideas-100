@@ -8,8 +8,9 @@ export function publicLink(value, kind) {
     return url.hostname === (kind === 'repo' ? 'github.com' : 'shirmtry.github.io') && pattern.test(url.pathname) ? url.href : null;
   } catch { return null; }
 }
+export const integratedTools = { 'huytking-utm-builder': 'utm', 'teleprompter-desk': 'teleprompter', 'broll-checklist': 'broll', 'interview-cue-cards': 'interview' };
 export function releaseLocation(slug) {
-  if (slug === 'huytking-utm-builder') return { repository: 'huytking-ideas-100', path: 'huytking-ideas-100/tools/utm/' };
+  if (Object.hasOwn(integratedTools, slug)) return { repository: 'huytking-ideas-100', path: 'huytking-ideas-100/tools/' + integratedTools[slug] + '/' };
   return { repository: slug, path: slug + '/' };
 }
 export function isReleased(item) {
@@ -28,3 +29,6 @@ export function csv(items) {
   return '\uFEFF' + [['ID', 'Ý tưởng', 'Nhóm', 'Quy mô', 'Phạm vi bản đầu', 'Trạng thái', 'Repo', 'Website'], ...items.map(i => [i.id, i.title, i.category, i.effort, i.summary, isReleased(i) ? 'done' : i.status, i.repo, i.website])].map(row => row.map(cell).join(',')).join('\r\n');
 }
 export function loadSaved(storage) { try { const value = JSON.parse(storage.getItem('huytking-ideas-saved') || '[]'); return Array.isArray(value) ? [...new Set(value.filter(item => typeof item === 'string' && item.length < 100))] : []; } catch { return []; } }
+export function batchProgress(ideas, completed) { const done = new Set(completed.filter(isReleased).map(item => item.slug)); return { total: ideas.length, done: ideas.filter(item => done.has(item.slug)).length }; }
+export function readView(search) { const params = new URLSearchParams(search); return { tab: params.get('view') === 'done' ? 'done' : 'pending', query: (params.get('q') || '').slice(0, 500), category: (params.get('category') || '').slice(0, 100), savedOnly: params.get('saved') === '1' }; }
+export function viewQuery({ tab, query, category, savedOnly }) { const params = new URLSearchParams(); if (tab === 'done') params.set('view', tab); if (query) params.set('q', query); if (category) params.set('category', category); if (savedOnly) params.set('saved', '1'); return params.size ? '?' + params : ''; }

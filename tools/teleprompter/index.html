@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142d2b"><meta name="description" content="Máy nhắc lời tiếng Việt: cuộn kịch bản, chỉnh tốc độ, đảo gương và trình chiếu toàn màn hình ngay trong trình duyệt."><title>Máy nhắc lời · HUYTKING</title><link rel="icon" href="../../icon.svg"><link rel="stylesheet" href="./styles.css"></head>
+<body>
+<a class="skip" href="#script">Đến kịch bản</a>
+<header><a class="brand" href="../../">H. <span>HUYTKING / OPEN LAB</span></a><a href="https://github.com/shirmtry/huytking-ideas-100/tree/main/tools/teleprompter" target="_blank" rel="noreferrer">Mã nguồn ↗</a></header>
+<main>
+<section class="intro"><div><p class="eyebrow">QUAY BÌNH TĨNH. KỂ RÕ RÀNG.</p><h1>Giữ nhịp câu chuyện.</h1><p>Đặt kịch bản cạnh ống kính. Chỉnh nhịp đọc, nhấn bắt đầu và cứ tự nhiên.</p></div><span class="stamp">MÁY NHẮC LỜI<br>01 / VIDEO DESK</span></section>
+<p id="storage-note" class="storage-note" role="status">Kịch bản tự lưu trên trình duyệt này. Dùng Sao lưu JSON để giữ một bản riêng.</p>
+<div class="workspace">
+<section class="editor panel" aria-label="Soạn kịch bản"><div class="section-heading"><h2>01 / Kịch bản</h2><span id="word-count">0 từ</span></div>
+<label>Tên kịch bản<input id="title" maxlength="120" autocomplete="off" placeholder="Kịch bản của tôi"></label>
+<label for="script">Nội dung</label><textarea id="script" maxlength="200000" placeholder="Dán hoặc viết kịch bản của bạn ở đây…" spellcheck="true"></textarea>
+<div class="file-actions"><button id="sample" type="button">Dùng mẫu</button><button id="import" type="button">Mở TXT / JSON</button><input id="file" type="file" accept=".txt,.json,text/plain,application/json" hidden><button id="backup" type="button">Sao lưu JSON</button><button id="download" type="button">Tải TXT</button><button id="clear-script" class="quiet" type="button">Xóa kịch bản</button></div>
+<details><summary>Phím điều khiển khi đọc</summary><p>Chọn khung đọc trước khi dùng phím. <kbd>Space</kbd> bắt đầu / dừng; <kbd>↑</kbd> <kbd>↓</kbd> chuyển dòng; <kbd>PageUp</kbd> <kbd>PageDown</kbd> chuyển trang; <kbd>Home</kbd> về đầu; <kbd>End</kbd> đến cuối; <kbd>M</kbd> đảo gương; <kbd>F</kbd> toàn màn hình; <kbd>Escape</kbd> thoát trình chiếu. Chạm các nút trên điện thoại. Kịch bản tự dừng khi bạn rời thẻ trình duyệt.</p></details>
+</section>
+<section id="reader-panel" class="reader-panel panel" aria-label="Bàn đọc"><div class="section-heading"><h2>02 / Bàn đọc</h2><span id="read-state" role="status">Sẵn sàng</span></div>
+<div class="settings"><label>Tốc độ <output id="speed-value" for="speed">45 px/s</output><input id="speed" type="range" min="5" max="200" step="1" value="45"></label><label>Cỡ chữ <output id="font-value" for="fontSize">48 px</output><input id="fontSize" type="range" min="24" max="100" value="48"></label><label>Giãn dòng <output id="line-value" for="lineHeight">1.7</output><input id="lineHeight" type="range" min="1.2" max="2.4" step="0.1" value="1.7"></label></div>
+<div class="reader-wrap"><div class="reading-guide" aria-hidden="true"></div><div id="viewport" tabindex="0" role="region" aria-label="Khung đọc kịch bản, dùng phím cách để bắt đầu hoặc tạm dừng"><div id="reader"></div></div></div>
+<progress id="progress" max="100" value="0" aria-label="Tiến độ kịch bản"></progress>
+<div class="reader-controls"><button id="play" class="primary" type="button" disabled>Bắt đầu</button><button id="restart" type="button">Về đầu</button><button id="mirror" aria-pressed="false" type="button">Đảo gương</button><button id="fullscreen" aria-pressed="false" type="button">Toàn màn hình</button></div>
+<p class="reader-tip">Vạch cam là vị trí đọc. Bánh xe chuột hoặc vuốt để tìm lại đoạn.</p>
+</section></div>
+<footer>Văn bản ở trên thiết bị của bạn. Khi trình duyệt chặn lưu trữ, hãy tải bản sao trước khi đóng trang. <a href="../../">Khám phá các công cụ khác ↗</a></footer>
+</main><div id="message" role="status" hidden></div><script type="module" src="./src/app.mjs"></script></body></html>

@@ -125,6 +125,6 @@ let sequence = 0;
 export const ideas = groups.flatMap(([category, rows]) => rows.map(([title, slug, summary], index) => ({
   id: `IDEA-${String(++sequence).padStart(3, '0')}`, title, slug, category, summary,
   effort: index < 3 ? 'Nhỏ' : index < 7 ? 'Vừa' : 'Lớn',
-  status: ['huytking-subtitle-studio', 'huytking-shot-planner', 'huytking-utm-builder'].includes(slug) ? 'building' : 'backlog',
+  status: ['huytking-subtitle-studio', 'huytking-shot-planner', 'huytking-utm-builder', 'teleprompter-desk', 'broll-checklist', 'interview-cue-cards'].includes(slug) ? 'building' : 'backlog',
   batch: '2027-01-01', repo: null, website: null, verifiedAt: null
 })));

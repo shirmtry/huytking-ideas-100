@@ -136,14 +136,14 @@
     "batch": "2027-01-01",
     "repo": "https://github.com/shirmtry/huytking-subtitle-studio",
     "website": "https://shirmtry.github.io/huytking-subtitle-studio/",
-    "verifiedAt": "2027-01-01T05:40:13.405Z",
-    "commit": "9c8e5285fcb9fbae927c42b9b36d0c39670d2d32",
+    "verifiedAt": "2027-01-01T06:12:29.595Z",
+    "commit": "ae6c873147746126cc854500ec518dffc55b3cad",
     "ciConclusion": "success",
-    "ciUrl": "https://github.com/shirmtry/huytking-subtitle-studio/actions/runs/53095384118",
+    "ciUrl": "https://github.com/shirmtry/huytking-subtitle-studio/actions/runs/53098265051",
     "httpStatus": 200,
     "deploymentConclusion": "success",
-    "deploymentCommit": "9c8e5285fcb9fbae927c42b9b36d0c39670d2d32",
-    "deploymentId": 8999999440
+    "deploymentCommit": "ae6c873147746126cc854500ec518dffc55b3cad",
+    "deploymentId": 9000308450
   },
   {
     "id": "IDEA-002",
@@ -156,14 +156,14 @@
     "batch": "2027-01-01",
     "repo": "https://github.com/shirmtry/huytking-shot-planner",
     "website": "https://shirmtry.github.io/huytking-shot-planner/",
-    "verifiedAt": "2027-01-01T05:40:13.336Z",
-    "commit": "126b51d1841f05edb13e7b54a55ed9c01e46fdb2",
+    "verifiedAt": "2027-01-01T06:16:24.160Z",
+    "commit": "b14b1fb10140f1d3c376608714fc1304f67e579b",
     "ciConclusion": "success",
-    "ciUrl": "https://github.com/shirmtry/huytking-shot-planner/actions/runs/53095244792",
+    "ciUrl": "https://github.com/shirmtry/huytking-shot-planner/actions/runs/53099301933",
     "httpStatus": 200,
     "deploymentConclusion": "success",
-    "deploymentCommit": "126b51d1841f05edb13e7b54a55ed9c01e46fdb2",
-    "deploymentId": 8999979789
+    "deploymentCommit": "b14b1fb10140f1d3c376608714fc1304f67e579b",
+    "deploymentId": 9000423123
   },
   {
     "id": "IDEA-011",

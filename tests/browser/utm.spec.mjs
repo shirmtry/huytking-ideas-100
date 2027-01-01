@@ -11,3 +11,8 @@ test('nested UTM tool preserves query/hash and persists saved links',async({page
 test('nested UTM validation rejects unsafe URL and links its actual public source',async({page})=>{
   await page.goto('./tools/utm/');await page.getByLabel('URL đích',{exact:false}).fill('javascript:alert(1)');await page.getByLabel('Nguồn truy cập',{exact:false}).fill('newsletter');await page.getByLabel('Kênh tiếp thị',{exact:false}).fill('email');await page.getByLabel('Tên chiến dịch',{exact:false}).fill('test');await page.getByRole('button',{name:/Tạo đường link/}).click();await expect(page.getByRole('alert')).toBeVisible();await expect(page.locator('#results')).toBeEmpty();await expect(page.getByRole('link',{name:'Mã nguồn ↗'})).toHaveAttribute('href','https://github.com/shirmtry/huytking-ideas-100/tree/main/tools/utm');
 });
+test('UTM library stays in sync when two tabs save and delete links',async({page,context})=>{
+  await page.goto('./tools/utm/');await page.locator('#demo').click();await page.locator('#save-all').click();await expect(page.locator('#library-count')).toHaveText('2');
+  const other=await context.newPage();await other.goto('./tools/utm/');await expect(other.locator('#library-count')).toHaveText('2');await other.locator('#demo').click();await other.locator('#source').fill('second-tab');await other.getByRole('button',{name:'Tạo đường link'}).click();await other.locator('#save-all').click();await expect(page.locator('#library-count')).toHaveText('4');
+  await page.locator('.delete-button').first().click();await expect(other.locator('#library-count')).toHaveText('3');await other.close();
+});

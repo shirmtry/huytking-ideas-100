@@ -16,7 +16,7 @@ Danh sách tự biên soạn. Các mục đã xuất bản được rút khỏi 
   Repo public: https://github.com/shirmtry/huytking-shot-planner
   Website: https://shirmtry.github.io/huytking-shot-planner/
 
-- **IDEA-003 — Máy nhắc lời trong trình duyệt** (Hàng chờ)
+- **IDEA-003 — Máy nhắc lời trong trình duyệt** (Đang xây)
   Cuộn kịch bản theo tốc độ tùy chỉnh, đảo gương và điều khiển bằng phím trong chế độ trình chiếu.
   Repo dự kiến: teleprompter-desk
 
@@ -24,11 +24,11 @@ Danh sách tự biên soạn. Các mục đã xuất bản được rút khỏi 
   Ghi trang phục, vị trí vật dụng và ảnh tham chiếu do người dùng đưa vào cho từng take để tránh sai nối cảnh.
   Repo dự kiến: continuity-notebook
 
-- **IDEA-005 — Danh sách B-roll** (Hàng chờ)
+- **IDEA-005 — Danh sách B-roll** (Đang xây)
   Tách chủ đề thành cảnh minh họa, gắn trạng thái đã quay và xuất danh sách theo địa điểm.
   Repo dự kiến: broll-checklist
 
-- **IDEA-006 — Thẻ phỏng vấn** (Hàng chờ)
+- **IDEA-006 — Thẻ phỏng vấn** (Đang xây)
   Chia câu hỏi thành vòng mở đầu, đào sâu và kết; tạo bộ thẻ in với ô ghi câu hỏi tiếp nối.
   Repo dự kiến: interview-cue-cards
 

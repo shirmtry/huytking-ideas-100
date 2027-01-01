@@ -68,6 +68,10 @@ test('JSON round trip keeps Unicode and strips unknown properties', () => {
   assert.equal('extra' in result.links[0], false);
 });
 
+test('JSON import accepts UTF-8 BOM from text editors', () => {
+  assert.equal(importLibrary('\ufeff' + exportLibrary([makeRecord()])).links[0].name, 'Mùa xuân');
+});
+
 test('JSON import merges without deleting existing and skips repeated URLs', () => {
   const existing = [makeRecord()];
   const incoming = [makeRecord('different_id'), makeRecord('b', 'https://example.com/b')];

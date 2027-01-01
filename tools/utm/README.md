@@ -14,7 +14,7 @@ Bản phát hành ngày 2027-01-01 được tích hợp vào repo public huytkin
 - Thay thế các UTM tương ứng có sẵn; giữ ý nghĩa các query khác, query trùng tên và phần fragment #. Để trống term/content sẽ xóa giá trị cũ của hai thông số đó.
 - Chỉ nhận HTTP/HTTPS; từ chối URL thiếu scheme, URL chứa thông tin đăng nhập, ký tự điều khiển và giá trị vượt giới hạn. Báo chính xác dòng lỗi; không tạo một phần danh sách.
 - Copy từng link hoặc cả bộ; có hộp copy thủ công nếu trình duyệt chặn clipboard. Thay đổi biểu mẫu sẽ khóa thao tác với kết quả cũ cho đến khi tạo lại.
-- Lưu tối đa **500 link** bằng localStorage, chống lưu trùng URL, tìm kiếm, xóa và hoàn tác lần xóa gần nhất.
+- Lưu tối đa **500 link** bằng localStorage, chống lưu trùng URL, tìm kiếm, xóa và hoàn tác lần xóa gần nhất. Các tab cùng trình duyệt cập nhật thư viện khi có thay đổi; thao tác trên dữ liệu cũ được dừng để tránh ghi đè link từ tab khác.
 - Sao lưu và nhập **JSON version 1**: kiểm tra cấu trúc, URL, thông số, ID, ngày và giới hạn trước khi gộp. Bỏ qua URL đã có; không xóa dữ liệu hiện tại khi nhập.
 - Xuất CSV kết quả hoặc cả thư viện, UTF-8 BOM và CRLF. Giá trị có dấu phẩy/ngoặc kép được escape; ô bắt đầu bằng ký tự công thức được thêm dấu nháy đơn để giảm rủi ro khi mở bằng bảng tính.
 - Nhãn biểu mẫu, trạng thái đọc màn hình, bàn phím, chế độ giảm chuyển động, giao diện di động. Không chèn nội dung người dùng bằng HTML.
@@ -34,7 +34,7 @@ Mở http://127.0.0.1:4338. Có thể đổi cổng bằng node scripts/serve.mj
 
 ## Kiểm tra
 
-npm test chạy 17 bài kiểm tra bằng node:test: query trùng tên, Unicode, ký tự phân cách, hash, thay UTM cũ, giao thức và credentials, trường bắt buộc, giới hạn batch, round trip JSON, nhập nguyên tử, gộp/deduplicate, ID collision, giới hạn thư viện và CSV/formula.
+npm test chạy 18 bài kiểm tra bằng node:test: query trùng tên, Unicode, ký tự phân cách, hash, thay UTM cũ, giao thức và credentials, trường bắt buộc, giới hạn batch, round trip JSON, nhập JSON có UTF-8 BOM, nhập nguyên tử, gộp/deduplicate, ID collision, giới hạn thư viện và CSV/formula. Kiểm tra trình duyệt bổ sung bao gồm đồng bộ thư viện qua hai tab.
 
 GitHub Actions chạy npm ci, test, build và deploy GitHub Pages khi push main. Bật Pages với Source = GitHub Actions. Pull request chỉ test/build.
 
