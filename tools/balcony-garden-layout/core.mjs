@@ -1,0 +1,104 @@
+import {escapeHTML as e,csv} from '../_shared/helpers.mjs';
+function number(v,min=0,max=1000000,label='Giá trị'){const x=Number(v);if(v===''||!Number.isFinite(x)||x<min||x>max)throw Error(label+': cần số từ '+min+' đến '+max);return x;}
+function whole(v,min=0,max=1000,label='Số lượng'){const x=number(v,min,max,label);if(!Number.isInteger(x))throw Error(label+': cần số nguyên');return x;}
+function list(v,label='Danh sách'){if(!Array.isArray(v)||v.length>500)throw Error(label+': cần danh sách tối đa 500 mục');return v;}
+function text(v,label='Nội dung',max=10000){if(typeof v!=='string'||!v.trim()||v.length>max)throw Error(label+': cần văn bản (tối đa '+max+' ký tự)');return v.trim();}
+function words(v){return String(v||'').split(/[,;\n]/).map(x=>x.trim()).filter(Boolean);}
+function fold(v){return String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase();}
+function date(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v)))throw Error('Ngày cần định dạng YYYY-MM-DD');const t=Date.parse(v+'T00:00:00Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,10)!==v)throw Error('Ngày không tồn tại');return t;}
+function iso(t){return new Date(t).toISOString().slice(0,10);}
+function instant(v){const s=String(v);if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z)?$/.test(s))throw Error('Mốc giờ cần YYYY-MM-DDTHH:mm');date(s.slice(0,10));const t=Date.parse(s.endsWith('Z')?s:s+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==s.slice(0,16))throw Error('Mốc giờ không hợp lệ');return t;}
+function table(heads,rows){return '<table><thead><tr>'+heads.map(x=>'<th scope="col">'+e(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+e(x??'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
+function page(title,body){return '<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+e(title)+'</title><style>body{font:16px/1.5 system-ui;max-width:1100px;margin:24px auto;padding:16px;color:#16363a}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #bbc;padding:8px;text-align:left;overflow-wrap:anywhere}svg{max-width:100%;height:auto}article{border:1px solid #abc;border-radius:12px;padding:16px;margin:12px 0;break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media print{button{display:none}}</style><h1>'+e(title)+'</h1>'+body+'</html>';}
+function svg(w,h,body){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'cm" height="'+h+'cm" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Sơ đồ kích thước"><style>text{font:5px sans-serif;fill:#153b42}.cut{fill:none;stroke:#143d45;stroke-width:.5}.fold{fill:none;stroke:#b5452d;stroke-width:.4;stroke-dasharray:3 2}</style>'+body+'</svg>';}
+function file(name,content,type='text/plain;charset=utf-8'){return {name,content,type};}
+function report(title,heads,rows,summary,extra=''){const html=page(title,'<p>'+e(summary)+'</p>'+extra+table(heads,rows));return {summary,text:summary+'\n'+rows.map(r=>r.join(' | ')).join('\n'),html,files:[file('ket-qua.csv',csv([heads,...rows]),'text/csv;charset=utf-8'),file('ket-qua.html',html,'text/html;charset=utf-8')]};}
+function ical(events){const slash=String.fromCharCode(92),nl=String.fromCharCode(10),crlf=String.fromCharCode(13,10);const esc=s=>String(s).replaceAll(slash,slash+slash).replaceAll(nl,slash+'n').replaceAll(String.fromCharCode(13),'').replaceAll(',',slash+',').replaceAll(';',slash+';');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HUYTKING//Local Tools//VI','CALSCALE:GREGORIAN',...events.flatMap(x=>['BEGIN:VEVENT','UID:'+x.uid+'@huytking.local','DTSTAMP:20270101T000000Z','DTSTART'+(x.allDay?';VALUE=DATE':'')+':'+x.start,'DTEND'+(x.allDay?';VALUE=DATE':'')+':'+x.end,'SUMMARY:'+esc(x.title),'DESCRIPTION:'+esc(x.description||''),'END:VEVENT']),'END:VCALENDAR'];return lines.map(line=>{let result='',bytes=0;for(const ch of line){const b=new TextEncoder().encode(ch).length;if(bytes+b>73){result+=crlf+' ';bytes=1;}result+=ch;bytes+=b;}return result;}).join(crlf)+crlf;}
+export function compute(v){const width=number(v.width,30,3000),depth=number(v.depth,30,3000),walkway=number(v.walkway,0,depth);const pots=list(v.pots).map(p=>({name:text(p.name),x:number(p.x,0,width),y:number(p.y,0,depth),width:number(p.width,1,width),depth:number(p.depth,1,depth),sun:String(p.sun||'')}));const warnings=[];for(const p of pots){if(p.x+p.width>width||p.y+p.depth>depth)throw Error('Chậu vượt mặt bằng: '+p.name);if(p.y+p.depth>depth-walkway)warnings.push(p.name+' lấn dải lối đi');}for(let i=0;i<pots.length;i++)for(let j=i+1;j<pots.length;j++){const a=pots[i],b=pots[j];if(a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.depth&&b.y<a.y+a.depth)warnings.push(a.name+' chồng '+b.name);}let body='<rect width="'+width+'" height="'+depth+'" fill="#f5f5f0" stroke="#174d59"/><rect y="'+(depth-walkway)+'" width="'+width+'" height="'+walkway+'" fill="#e7edc9"/><text x="5" y="'+(depth-walkway+10)+'">Lối đi '+walkway+' cm</text>';for(const p of pots)body+='<rect x="'+p.x+'" y="'+p.y+'" width="'+p.width+'" height="'+p.depth+'" fill="#9dcbb0" stroke="#174d59"/><text x="'+(p.x+3)+'" y="'+(p.y+10)+'">'+e(p.name)+'</text>';const diagram=svg(width,depth,body);const r=report('Sơ đồ vườn ban công',['Chậu','X','Y','Rộng','Sâu','Nắng'],pots.map(p=>[p.name,p.x,p.y,p.width,p.depth,p.sun]),warnings.length?'Cần sửa: '+warnings.join('; '):'Không có chậu chồng nhau hoặc lấn lối đi '+walkway+' cm.',diagram);r.warnings=warnings;r.files.push(file('vuon-ban-cong.svg',diagram,'image/svg+xml'));return r;}
+export const spec={...{
+  "id": "balcony-garden-layout",
+  "title": "Sơ đồ vườn ban công",
+  "description": "Đặt chậu theo kích thước trên mặt bằng, ghi nắng và kiểm tra phần lối đi còn trống.",
+  "live": true,
+  "fields": [
+    {
+      "key": "width",
+      "label": "Rộng ban công (cm)",
+      "type": "number",
+      "value": 300,
+      "min": 30,
+      "max": 3000
+    },
+    {
+      "key": "depth",
+      "label": "Sâu ban công (cm)",
+      "type": "number",
+      "value": 150,
+      "min": 30,
+      "max": 3000
+    },
+    {
+      "key": "walkway",
+      "label": "Dải lối đi phía trước (cm)",
+      "type": "number",
+      "value": 60,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "key": "pots",
+      "label": "Chậu cây",
+      "type": "rows",
+      "value": [
+        {
+          "name": "Chậu A",
+          "x": 10,
+          "y": 10,
+          "width": 40,
+          "depth": 40,
+          "sun": "Sáng 3 giờ"
+        },
+        {
+          "name": "Chậu B",
+          "x": 70,
+          "y": 10,
+          "width": 50,
+          "depth": 40,
+          "sun": "Sáng 3 giờ"
+        }
+      ],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Tên",
+          "type": "text"
+        },
+        {
+          "key": "x",
+          "label": "X từ trái (cm)",
+          "type": "number"
+        },
+        {
+          "key": "y",
+          "label": "Y từ tường (cm)",
+          "type": "number"
+        },
+        {
+          "key": "width",
+          "label": "Rộng (cm)",
+          "type": "number"
+        },
+        {
+          "key": "depth",
+          "label": "Sâu (cm)",
+          "type": "number"
+        },
+        {
+          "key": "sun",
+          "label": "Nắng ghi nhận",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+},run:compute};

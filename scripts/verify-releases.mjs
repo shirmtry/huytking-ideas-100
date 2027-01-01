@@ -17,15 +17,22 @@ const candidates = [...old,...ideas], selected = process.argv.slice(2);
 if(!selected.length) throw Error('Pass repository slugs to verify');
 const existing = JSON.parse(await readFile('data/completed.json','utf8'));
 const releases = new Map(existing.map(item=>[item.slug,item]));
+const apiCache = new Map();
+let collectionManifest;
+const gh = args => { const key=JSON.stringify(args); if(!apiCache.has(key))apiCache.set(key,exec('gh',args,{encoding:'utf8',maxBuffer:2e6}).then(result=>JSON.parse(result.stdout))); return apiCache.get(key); };
 const results = await Promise.all(selected.map(async slug=>{
   try {
     const brief = candidates.find(item=>item.slug===slug); if(!brief)throw Error('Unknown project');
     const location = releaseLocation(slug), repository = location.repository;
-    const gh = async args=>JSON.parse((await exec('gh',args,{encoding:'utf8',maxBuffer:2e6})).stdout);
     const [repo,runs,branch,deployments] = await Promise.all([gh(['repo','view','shirmtry/'+repository,'--json','isPrivate,url']),gh(['api','repos/shirmtry/'+repository+'/actions/runs?branch=main&per_page=1']),gh(['api','repos/shirmtry/'+repository+'/branches/main']),gh(['api','repos/shirmtry/'+repository+'/deployments?environment=github-pages&per_page=5'])]);
     if(repo.isPrivate) throw Error('Repository is private');
     const latest = runs.workflow_runs[0];
     if(!latest || latest.status!=='completed' || latest.conclusion!=='success' || latest.head_sha!==branch.commit.sha)throw Error('Latest CI has not succeeded at the public HEAD');
+    if(repository==='huytking-ideas-100') {
+      collectionManifest ??= fetch('https://shirmtry.github.io/huytking-ideas-100/data/build.json', {signal:AbortSignal.timeout(25000),cache:'no-store'}).then(response=>{if(!response.ok)throw Error('Missing deployed build manifest');return response.json();});
+      const manifest=await collectionManifest;
+      if(manifest.commit!==latest.head_sha || manifest.tools?.[slug]!==location.path.split('/')[2])throw Error('Live build manifest does not match public HEAD and tool');
+    }
     const deployment=deployments.find(item=>item.sha===branch.commit.sha && item.environment==='github-pages');
     if(!deployment)throw Error('No Pages deployment matches the public HEAD');
     const statuses=await gh(['api','repos/shirmtry/'+repository+'/deployments/'+deployment.id+'/statuses']);

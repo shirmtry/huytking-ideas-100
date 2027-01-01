@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {inspectGeoJSON} from '../../tools/geojson-inspector/core.mjs';
+test('GeoJSON validation calculates bbox, strips unselected properties, and rejects broken rings',()=>{const r=inspectGeoJSON('{"type":"Feature","properties":{"name":"A","secret":"x"},"geometry":{"type":"LineString","coordinates":[[100,10],[110,20]]}}','name');assert.deepEqual(r.bbox,[100,10,110,20]);assert.deepEqual(r.doc.properties,{name:'A'});assert.match(r.svg,/<path/);assert.throws(()=>inspectGeoJSON('{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,1]]]}'),/đầu bằng/);assert.throws(()=>inspectGeoJSON('{"type":"Point","coordinates":[181,0]}'),/Tọa độ/);});
+
+
+test('GeoJSON handles boundary points, holes and null feature geometry while rejecting malformed nesting',()=>{const r=inspectGeoJSON(JSON.stringify({type:'FeatureCollection',features:[{type:'Feature',properties:null,geometry:null},{type:'Feature',properties:{name:'bounds'},geometry:{type:'MultiPoint',coordinates:[[-180,-90],[180,90]]}}]}));assert.deepEqual(r.bbox,[-180,-90,180,90]);assert.equal(r.points,2);const polygon={type:'Polygon',coordinates:[[[0,0],[3,0],[3,3],[0,0]],[[1,1],[2,1],[2,2],[1,1]]]};assert.equal(inspectGeoJSON(JSON.stringify(polygon)).points,8);for(const g of [{type:'LineString',coordinates:[[0,0]]},{type:'Point',coordinates:[0,91]},{type:'Polygon',coordinates:[[[0,0],[1,1],[0,0]]]},{type:'MultiPolygon',coordinates:[[]]}])assert.throws(()=>inspectGeoJSON(JSON.stringify(g)));});

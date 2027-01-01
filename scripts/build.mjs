@@ -16,8 +16,12 @@ for (const file of ['main.mjs','model.mjs','style.css']) await copyFile('src/' +
 await writeFile('dist/data/ideas.json', JSON.stringify(merged, null, 2) + '\n');
 await copyFile('data/completed.json', 'dist/data/completed.json');
 await copyFile('data/exclusions.json', 'dist/data/exclusions.json');
+let sourceCommit = null;
+try { sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch {}
+await writeFile('dist/data/build.json', JSON.stringify({ commit: sourceCommit, builtAt: new Date().toISOString(), tools: integratedTools }, null, 2) + String.fromCharCode(10));
 await writeFile('dist/.nojekyll', '');
 await mkdir('dist/tools',{recursive:true});
+await cp('tools/_shared', 'dist/tools/_shared', { recursive: true });
 for (const name of Object.values(integratedTools)) {
   const source = resolve('tools', name);
   const hasBuild = await access(resolve(source, 'scripts/build.mjs')).then(() => true, () => false);

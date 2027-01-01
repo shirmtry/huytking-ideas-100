@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fixtures} from '../../tools/fixture-data-garden/core.mjs';
+test('Fixture generation is deterministic and obeys integer and choice bounds',()=>{const fields=[{name:'n',type:'integer',min:2,max:4},{name:'flag',type:'boolean'},{name:'status',type:'choice',choices:'ready,done'}],a=fixtures('seed',100,fields);assert.deepEqual(a,fixtures('seed',100,fields));assert.notDeepEqual(a,fixtures('other',100,fields));assert.ok(a.every(r=>Number.isInteger(r.n)&&r.n>=2&&r.n<=4&&typeof r.flag==='boolean'&&['ready','done'].includes(r.status)));assert.throws(()=>fixtures('seed',0,fields),/khoảng/);assert.throws(()=>fixtures('seed',1,[{name:'n',type:'integer',min:5,max:1}]),/Min/);});
+
+
+test('Fixture decimal bounds remain valid below rounding precision and malformed constraints fail',()=>{const fields=[{name:'ratio',type:'decimal',min:.00001,max:.00002}];assert.ok(fixtures('small',40,fields).every(x=>x.ratio>=.00001&&x.ratio<=.00002));for(const [count,rows]of [[1.5,fields],[1,[{name:'n',type:'integer',min:.5,max:2}]],[1,[{name:'a',type:'choice',choices:' , '} ]],[1,[{name:'email',type:'email',prefix:'not valid'}]],[1,[]],[1,[{name:'x',type:'integer',min:true,max:5}]]])assert.throws(()=>fixtures('seed',count,rows));const prototype=fixtures('safe',1,[{name:'__proto__',type:'text',prefix:'safe'}]);assert.equal(Object.hasOwn(prototype[0],'__proto__'),true);assert.equal({}.safe,undefined);});

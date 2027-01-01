@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {nextVersion} from '../../tools/semver-release-planner/core.mjs';
+test('SemVer priorities reset lower components with explicit prerelease',()=>{assert.deepEqual(nextVersion('1.9.8',[{type:'fix',description:'fix'},{type:'breaking',description:'contract'}]),{version:'2.0.0',level:'major'});assert.equal(nextVersion('0.2.3',[{type:'feature',description:'new'}],'beta.1').version,'0.3.0-beta.1');assert.equal(nextVersion('2.0.9',[{type:'fix',description:'fix'}]).version,'2.0.10');assert.throws(()=>nextVersion('01.2.3',[{type:'fix',description:'fix'}]),/SemVer/);assert.throws(()=>nextVersion('1.2.3',[{type:'fix',description:'fix'}],'rc.01'),/số 0/);});
+
+
+test('SemVer rejects malformed prerelease/build identifiers and refuses bump overflow',()=>{const fix=[{type:'fix',description:'Regression fix'}];assert.equal(nextVersion('2.0.0-rc.2+build.009',fix,'beta.3').version,'2.0.1-beta.3');for(const v of ['1.2.3-01','1.2.3-a..b','1.2.3+build..x','1.2.3+','1.2.3.4'])assert.throws(()=>nextVersion(v,fix),/SemVer/,v);assert.throws(()=>nextVersion('9007199254740991.0.0',[{type:'breaking',description:'Breaking contract'}]),/quá lớn/);assert.throws(()=>nextVersion('0.9007199254740991.0',[{type:'feature',description:'Feature'}]),/quá lớn/);assert.throws(()=>nextVersion('0.0.9007199254740991',fix),/quá lớn/);assert.throws(()=>nextVersion('1.0.0',[]),/ít nhất/);});

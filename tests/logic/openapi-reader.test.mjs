@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readOpenAPI} from '../../tools/openapi-reader/core.mjs';
+test('OpenAPI reader parses YAML and resolves local parameter refs without network',()=>{const doc={openapi:'3.1.0',info:{title:'Demo',version:'1'},components:{parameters:{id:{name:'id',in:'path',required:true}},schemas:{Node:{type:'object',properties:{next:{$ref:'#/components/schemas/Node'}}}}},paths:{'/items/{id}':{parameters:[{$ref:'#/components/parameters/id'}],get:{responses:{200:{description:'ok'}}},post:{requestBody:{content:{'application/json':{schema:{$ref:'#/components/schemas/Node'}}}},responses:{201:{}}}}}};const r=readOpenAPI(JSON.stringify(doc),'get');assert.equal(r.rows.length,1);assert.equal(r.rows[0].parameters[0].name,'id');assert.equal(readOpenAPI(JSON.stringify(doc),'post').rows[0].body.next.next.next.next.next.next.next,'[Độ sâu mẫu tối đa]');assert.throws(()=>readOpenAPI('{"swagger":"2.0"}'),/OpenAPI/);});
+
+
+test('OpenAPI parser reports duplicate YAML keys and safely represents external references',()=>{assert.throws(()=>readOpenAPI('openapi: 3.1.0\nopenapi: 3.0.0\npaths: {}'),/unique|key/i);const doc={openapi:'3.0.3',info:{title:'Offline'},paths:{'/x':{get:{parameters:[{$ref:'https://example.com/external.yaml#/P'}],responses:{200:{}}}}}};const r=readOpenAPI(JSON.stringify(doc));assert.equal(r.rows.length,1);assert.match(r.rows[0].parameters[0].description,/Tham chiếu ngoài/);});

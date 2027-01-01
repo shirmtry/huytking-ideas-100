@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as m from '../../tools/graph-path-explorer/core.mjs';
+const defaults=Object.fromEntries(m.spec.fields.map(f=>[f.key,structuredClone(f.value)]));
+test('default example produces downloadable output',()=>{const r=m.spec.run(defaults);assert.ok(r.summary);assert.ok(r.text);assert.ok(r.files.length);for(const file of r.files){assert.ok(file.name);assert.ok(file.content);}});
+test('Dijkstra improves weighted route while BFS counts edges',()=>{const r=m.graphPath(defaults);assert.deepEqual(r.path,['A','C','B','D']);assert.equal(r.distance,3);const b=m.graphPath({...defaults,algorithm:'bfs'});assert.equal(b.distance,2);assert.equal(m.graphPath({...defaults,edges:'A,B,1\nC,D,1'}).path.length,0);assert.throws(()=>m.graphPath({...defaults,edges:'A,D,-1'}),/Trọng số/);assert.deepEqual(m.graphPath({...defaults,start:'A',end:'A'}).path,['A']);});
+
+
+test('weighted directed routes match Bellman-Ford on deterministic nonnegative graphs',()=>{let seed=91;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed;};for(let trial=0;trial<30;trial++){const nodes=['A','B','C','D','E','F'],edges=nodes.slice(1).map((n,i)=>({a:nodes[i],b:n,w:random()%8}));for(let i=0;i<10;i++){const a=nodes[random()%6],b=nodes[random()%6];if(a!==b)edges.push({a,b,w:random()%12});}const d=Object.fromEntries(nodes.map(n=>[n,Infinity]));d.A=0;for(let pass=0;pass<nodes.length-1;pass++)for(const e of edges)d[e.b]=Math.min(d[e.b],d[e.a]+e.w);const r=m.graphPath({edges:edges.map(e=>[e.a,e.b,e.w].join(',')).join('\n'),start:'A',end:'F',algorithm:'dijkstra',directed:true});assert.equal(r.distance,d.F);assert.equal(r.path[0],'A');assert.equal(r.path.at(-1),'F');}const backwards=m.graphPath({edges:'A,B,0\nB,C,0',start:'C',end:'A',algorithm:'dijkstra',directed:true});assert.equal(backwards.distance,null);});

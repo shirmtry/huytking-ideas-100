@@ -1,0 +1,7 @@
+﻿import test from 'node:test';
+import assert from 'node:assert/strict';
+import {csv,ics,finite,escapeHTML} from '../../tools/_shared/helpers.mjs';
+test('shared CSV emits a real BOM CRLF escaped cells and safe formula cells',()=>{const output=csv([['Tiêu đề','Giá trị'],['  =SUM(A1)','a,"b"\nc']]);assert.equal(output.charCodeAt(0),65279);assert.ok(output.includes('\r\n'));assert.ok(output.includes('"\'  =SUM(A1)"'));assert.ok(output.includes('"a,""b""\nc"'));assert.ok(!output.startsWith('\\uFEFF'));});
+test('shared numeric fields reject nonnumeric coercions and enforce range',()=>{for(const v of [null,false,true,[],{},'', '  ',Infinity])assert.throws(()=>finite(v,0,100));assert.equal(finite('12.5',0,100),12.5);assert.throws(()=>finite(-1,0,100));});
+test('shared calendar uses UTC stamps escaping CRLF and octet line folding',()=>{const output=ics([{start:'2027-01-04T03:00:00Z',end:'2027-01-04T04:00:00Z',title:'Họp, kiểm; tra\nDòng hai',description:'Tiếng Việt '.repeat(40)}]);assert.ok(output.includes('DTSTART:20270104T030000Z\r\n'));assert.ok(output.includes('DTEND:20270104T040000Z\r\n'));assert.ok(output.includes('SUMMARY:Họp\\, kiểm\\; tra\\nDòng hai'));for(const line of output.split('\r\n'))assert.ok(Buffer.byteLength(line)<=75,line);assert.ok(output.endsWith('END:VCALENDAR\r\n'));assert.throws(()=>ics([{start:'bad',title:'X'}]));});
+test('shared HTML escaping treats markup and quoted attributes as text',()=>{assert.equal(escapeHTML('<img onerror="x"> &'), '&lt;img onerror=&quot;x&quot;&gt; &amp;');});
