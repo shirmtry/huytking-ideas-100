@@ -16,7 +16,7 @@ await mkdir('docs',{recursive:true});
 await writeFile('docs/backlog.md',[
 '# Backlog 94 ý tưởng còn lại','','**'+count+'/100 đã xong · '+(100-count)+' còn lại.** Chỉ đánh dấu sau xác minh CI, Pages và HTTP trong data/completed.json.','',
 '## Đối chiếu nguồn','',
-'- Checkout: D:/HUYTKING-OPEN-LABS/ideas-100; data/ideas.mjs và IDEAS.md giữ đủ 100 ID duy nhất.',
+'- data/ideas.mjs và IDEAS.md giữ đủ 100 ID duy nhất; công cụ tích hợp nằm trong tools/.',
 '- D:/github-100: '+inventory+'; _generator/apps/a01.mjs…a08.mjs chứa 87 spec. Thiếu thư mục tinh-bmi và tinh-nhu-cau-nuoc.',
 '- Nguồn này là danh sách tiện ích khác, không có mapping 1:1 sang 100 brief của repo. Giữ nguyên danh sách chuẩn của repo.',
 '- Sáu ý tưởng ban đầu đã xong: IDEA-001, 002, 003, 005, 006, 011. Bốn tool tích hợp được giữ nguyên.',

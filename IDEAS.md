@@ -22,9 +22,11 @@ Danh sách tự biên soạn. Các mục đã xuất bản được rút khỏi 
   Repo public: https://github.com/shirmtry/huytking-ideas-100
   Website: https://shirmtry.github.io/huytking-ideas-100/tools/teleprompter/
 
-- **IDEA-004 — Sổ nối cảnh** (Hàng chờ)
+- **IDEA-004 — Sổ nối cảnh** (Đã xong)
   Ghi trang phục, vị trí vật dụng và ảnh tham chiếu do người dùng đưa vào cho từng take để tránh sai nối cảnh.
   Repo dự kiến: continuity-notebook
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/continuity-notebook/
 
 - **IDEA-005 — Danh sách B-roll** (Đã xong)
   Tách chủ đề thành cảnh minh họa, gắn trạng thái đã quay và xuất danh sách theo địa điểm.
@@ -38,21 +40,29 @@ Danh sách tự biên soạn. Các mục đã xuất bản được rút khỏi 
   Repo public: https://github.com/shirmtry/huytking-ideas-100
   Website: https://shirmtry.github.io/huytking-ideas-100/tools/interview/
 
-- **IDEA-007 — Bản nhịp câu chuyện** (Hàng chờ)
+- **IDEA-007 — Bản nhịp câu chuyện** (Đã xong)
   Sắp xếp mở đầu, trở ngại, bước ngoặt và kết thúc trên trục thời gian; tính tỷ lệ mỗi đoạn.
   Repo dự kiến: story-beat-board
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/story-beat-board/
 
-- **IDEA-008 — Nhật ký take quay** (Hàng chờ)
+- **IDEA-008 — Nhật ký take quay** (Đã xong)
   Đánh dấu take đạt, vấn đề hình và tiếng, timecode ghi chú; xuất bảng giao cho người dựng.
   Repo dự kiến: take-logbook
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/take-logbook/
 
-- **IDEA-009 — Kế hoạch quay theo địa điểm** (Hàng chờ)
+- **IDEA-009 — Kế hoạch quay theo địa điểm** (Đã xong)
   Gom cảnh theo địa điểm, người tham gia và giờ hẹn; in lịch gọi quay gọn một trang.
   Repo dự kiến: location-call-sheet
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/location-call-sheet/
 
-- **IDEA-010 — Bản đồ vòng lặp video** (Hàng chờ)
+- **IDEA-010 — Bản đồ vòng lặp video** (Đã xong)
   Viết câu mở và câu kết theo cặp, đối chiếu độ nối mạch và xuất thẻ kịch bản video ngắn.
   Repo dự kiến: video-loop-planner
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/video-loop-planner/
 
 ## Marketing & nội dung
 
@@ -62,33 +72,47 @@ Danh sách tự biên soạn. Các mục đã xuất bản được rút khỏi 
   Repo public: https://github.com/shirmtry/huytking-ideas-100
   Website: https://shirmtry.github.io/huytking-ideas-100/tools/utm/
 
-- **IDEA-012 — Phòng thử tiêu đề A/B** (Hàng chờ)
+- **IDEA-012 — Phòng thử tiêu đề A/B** (Đã xong)
   Đặt các tiêu đề cạnh nhau, ghi giả thuyết và số liệu người dùng nhập; lưu quyết định cho từng thử nghiệm.
   Repo dự kiến: headline-ab-desk
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/headline-ab-desk/
 
-- **IDEA-013 — Bản mô tả landing page** (Hàng chờ)
+- **IDEA-013 — Bản mô tả landing page** (Đã xong)
   Điền đối tượng, vấn đề, bằng chứng và lời kêu gọi; xuất brief HTML in được cho người thiết kế.
   Repo dự kiến: landing-brief-builder
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/landing-brief-builder/
 
-- **IDEA-014 — Lịch ra mắt sản phẩm** (Hàng chờ)
+- **IDEA-014 — Lịch ra mắt sản phẩm** (Đã xong)
   Tạo mốc trước, trong và sau ngày ra mắt; dịch toàn bộ lịch khi đổi ngày và xuất ICS.
   Repo dự kiến: launch-calendar
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/launch-calendar/
 
-- **IDEA-015 — Thẻ chân dung khách hàng** (Hàng chờ)
+- **IDEA-015 — Thẻ chân dung khách hàng** (Đã xong)
   Ghi nhu cầu, trở ngại, ngữ cảnh và giả định cần xác minh; in các thẻ để thảo luận với nhóm.
   Repo dự kiến: audience-persona-cards
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/audience-persona-cards/
 
-- **IDEA-016 — Bộ biên soạn FAQ** (Hàng chờ)
+- **IDEA-016 — Bộ biên soạn FAQ** (Đã xong)
   Nhóm câu hỏi, nối từng câu với bằng chứng và xuất HTML cùng JSON-LD để người viết kiểm tra.
   Repo dự kiến: faq-workshop
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/faq-workshop/
 
-- **IDEA-017 — Ma trận định vị sản phẩm** (Hàng chờ)
+- **IDEA-017 — Ma trận định vị sản phẩm** (Đã xong)
   So sánh lợi ích và bằng chứng của các lựa chọn do người dùng nhập trên bảng hai trục.
   Repo dự kiến: positioning-matrix
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/positioning-matrix/
 
-- **IDEA-018 — Thử dòng tiêu đề email** (Hàng chờ)
+- **IDEA-018 — Thử dòng tiêu đề email** (Đã xong)
   Xem tiêu đề và preheader trong các chiều rộng giả lập, đếm ký tự và ghi phương án sẽ thử.
   Repo dự kiến: email-subject-preview
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/email-subject-preview/
 
 - **IDEA-019 — Bộ thẻ lời chứng thực** (Hàng chờ)
   Nhập trích dẫn có sự đồng ý, nguồn và ngày; tạo bố cục thẻ HTML có chú thích nguồn.

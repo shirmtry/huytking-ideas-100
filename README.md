@@ -1,7 +1,7 @@
 # HUYTKING · Từ ý tưởng đến công cụ dùng được
 
 <!-- progress:start -->
-**6/100 done · 94 còn lại.** Chỉ tính 100 brief trong đợt này.
+**18/100 done · 82 còn lại.** Chỉ tính 100 brief trong đợt này.
 
 [Backlog và batch triển khai](docs/backlog.md) · [Bằng chứng phát hành](data/completed.json)
 
@@ -10,9 +10,21 @@
 | IDEA-001 | Bàn phụ đề SRT / VTT | [Mở công cụ](https://shirmtry.github.io/huytking-subtitle-studio/) |
 | IDEA-002 | Bảng cảnh quay | [Mở công cụ](https://shirmtry.github.io/huytking-shot-planner/) |
 | IDEA-003 | Máy nhắc lời trong trình duyệt | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/teleprompter/) |
+| IDEA-004 | Sổ nối cảnh | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/continuity-notebook/) |
 | IDEA-005 | Danh sách B-roll | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/broll/) |
 | IDEA-006 | Thẻ phỏng vấn | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/interview/) |
+| IDEA-007 | Bản nhịp câu chuyện | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/story-beat-board/) |
+| IDEA-008 | Nhật ký take quay | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/take-logbook/) |
+| IDEA-009 | Kế hoạch quay theo địa điểm | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/location-call-sheet/) |
+| IDEA-010 | Bản đồ vòng lặp video | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/video-loop-planner/) |
 | IDEA-011 | Tạo link chiến dịch UTM | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/utm/) |
+| IDEA-012 | Phòng thử tiêu đề A/B | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/headline-ab-desk/) |
+| IDEA-013 | Bản mô tả landing page | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/landing-brief-builder/) |
+| IDEA-014 | Lịch ra mắt sản phẩm | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/launch-calendar/) |
+| IDEA-015 | Thẻ chân dung khách hàng | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/audience-persona-cards/) |
+| IDEA-016 | Bộ biên soạn FAQ | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/faq-workshop/) |
+| IDEA-017 | Ma trận định vị sản phẩm | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/positioning-matrix/) |
+| IDEA-018 | Thử dòng tiêu đề email | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/email-subject-preview/) |
 <!-- progress:end -->
 
 Một bàn công cụ cho nội dung, marketing, lập trình, tài liệu và học tương tác. Mỗi công cụ giải quyết một việc rõ ràng ngay trong trình duyệt; không cần tài khoản.

@@ -1,10 +1,10 @@
 # Backlog 94 ý tưởng còn lại
 
-**6/100 đã xong · 94 còn lại.** Chỉ đánh dấu sau xác minh CI, Pages và HTTP trong data/completed.json.
+**18/100 đã xong · 82 còn lại.** Chỉ đánh dấu sau xác minh CI, Pages và HTTP trong data/completed.json.
 
 ## Đối chiếu nguồn
 
-- Checkout: D:/HUYTKING-OPEN-LABS/ideas-100; data/ideas.mjs và IDEAS.md giữ đủ 100 ID duy nhất.
+- data/ideas.mjs và IDEAS.md giữ đủ 100 ID duy nhất; công cụ tích hợp nằm trong tools/.
 - D:/github-100: 85 thư mục ý tưởng thực tế; _generator/apps/a01.mjs…a08.mjs chứa 87 spec. Thiếu thư mục tinh-bmi và tinh-nhu-cau-nuoc.
 - Nguồn này là danh sách tiện ích khác, không có mapping 1:1 sang 100 brief của repo. Giữ nguyên danh sách chuẩn của repo.
 - Sáu ý tưởng ban đầu đã xong: IDEA-001, 002, 003, 005, 006, 011. Bốn tool tích hợp được giữ nguyên.
@@ -25,18 +25,18 @@
 
 | ID | Tên | Slug / loại tool | Ưu tiên | Effort | Phụ thuộc | Batch | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| IDEA-004 | Sổ nối cảnh | continuity-notebook / Video & kể chuyện | P0 | Vừa | ES modules / DOM / localStorage | 1 | Đang xây |
-| IDEA-007 | Bản nhịp câu chuyện | story-beat-board / Video & kể chuyện | P0 | Vừa | ES modules / DOM / localStorage | 1 | Đang xây |
-| IDEA-008 | Nhật ký take quay | take-logbook / Video & kể chuyện | P0 | Lớn | ES modules / DOM / localStorage | 1 | Đang xây |
-| IDEA-009 | Kế hoạch quay theo địa điểm | location-call-sheet / Video & kể chuyện | P0 | Lớn | ES modules / DOM / localStorage | 1 | Đang xây |
-| IDEA-010 | Bản đồ vòng lặp video | video-loop-planner / Video & kể chuyện | P0 | Lớn | ES modules / DOM / localStorage | 1 | Đang xây |
-| IDEA-012 | Phòng thử tiêu đề A/B | headline-ab-desk / Marketing & nội dung | P0 | Nhỏ | ES modules / DOM / localStorage | 1 | Đang xây |
-| IDEA-013 | Bản mô tả landing page | landing-brief-builder / Marketing & nội dung | P0 | Nhỏ | ES modules / DOM / localStorage | 1 | Đang xây |
-| IDEA-014 | Lịch ra mắt sản phẩm | launch-calendar / Marketing & nội dung | P0 | Vừa | Date / Intl / ICS | 1 | Đang xây |
-| IDEA-015 | Thẻ chân dung khách hàng | audience-persona-cards / Marketing & nội dung | P0 | Vừa | ES modules / DOM / localStorage | 1 | Đang xây |
-| IDEA-016 | Bộ biên soạn FAQ | faq-workshop / Marketing & nội dung | P0 | Vừa | ES modules / DOM / localStorage | 1 | Đang xây |
-| IDEA-017 | Ma trận định vị sản phẩm | positioning-matrix / Marketing & nội dung | P0 | Vừa | ES modules / DOM / localStorage | 1 | Đang xây |
-| IDEA-018 | Thử dòng tiêu đề email | email-subject-preview / Marketing & nội dung | P0 | Lớn | ES modules / DOM / localStorage | 1 | Đang xây |
+| IDEA-004 | Sổ nối cảnh | continuity-notebook / Video & kể chuyện | P0 | Vừa | ES modules / DOM / localStorage | 1 | Đã xác minh |
+| IDEA-007 | Bản nhịp câu chuyện | story-beat-board / Video & kể chuyện | P0 | Vừa | ES modules / DOM / localStorage | 1 | Đã xác minh |
+| IDEA-008 | Nhật ký take quay | take-logbook / Video & kể chuyện | P0 | Lớn | ES modules / DOM / localStorage | 1 | Đã xác minh |
+| IDEA-009 | Kế hoạch quay theo địa điểm | location-call-sheet / Video & kể chuyện | P0 | Lớn | ES modules / DOM / localStorage | 1 | Đã xác minh |
+| IDEA-010 | Bản đồ vòng lặp video | video-loop-planner / Video & kể chuyện | P0 | Lớn | ES modules / DOM / localStorage | 1 | Đã xác minh |
+| IDEA-012 | Phòng thử tiêu đề A/B | headline-ab-desk / Marketing & nội dung | P0 | Nhỏ | ES modules / DOM / localStorage | 1 | Đã xác minh |
+| IDEA-013 | Bản mô tả landing page | landing-brief-builder / Marketing & nội dung | P0 | Nhỏ | ES modules / DOM / localStorage | 1 | Đã xác minh |
+| IDEA-014 | Lịch ra mắt sản phẩm | launch-calendar / Marketing & nội dung | P0 | Vừa | Date / Intl / ICS | 1 | Đã xác minh |
+| IDEA-015 | Thẻ chân dung khách hàng | audience-persona-cards / Marketing & nội dung | P0 | Vừa | ES modules / DOM / localStorage | 1 | Đã xác minh |
+| IDEA-016 | Bộ biên soạn FAQ | faq-workshop / Marketing & nội dung | P0 | Vừa | ES modules / DOM / localStorage | 1 | Đã xác minh |
+| IDEA-017 | Ma trận định vị sản phẩm | positioning-matrix / Marketing & nội dung | P0 | Vừa | ES modules / DOM / localStorage | 1 | Đã xác minh |
+| IDEA-018 | Thử dòng tiêu đề email | email-subject-preview / Marketing & nội dung | P0 | Lớn | ES modules / DOM / localStorage | 1 | Đã xác minh |
 | IDEA-019 | Bộ thẻ lời chứng thực | testimonial-cards / Marketing & nội dung | P0 | Lớn | ES modules / DOM / localStorage | 2 | Hàng chờ |
 | IDEA-020 | Bản tái sử dụng nội dung | content-repurpose-map / Marketing & nội dung | P0 | Lớn | ES modules / DOM / localStorage | 2 | Hàng chờ |
 | IDEA-021 | Thiết kế JSON Schema | json-schema-workshop / Lập trình & giao diện | P1 | Nhỏ | ES modules / DOM / localStorage | 2 | Hàng chờ |
