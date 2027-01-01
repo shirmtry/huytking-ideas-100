@@ -16,21 +16,27 @@ Danh sách tự biên soạn. Các mục đã xuất bản được rút khỏi 
   Repo public: https://github.com/shirmtry/huytking-shot-planner
   Website: https://shirmtry.github.io/huytking-shot-planner/
 
-- **IDEA-003 — Máy nhắc lời trong trình duyệt** (Đang xây)
+- **IDEA-003 — Máy nhắc lời trong trình duyệt** (Đã xong)
   Cuộn kịch bản theo tốc độ tùy chỉnh, đảo gương và điều khiển bằng phím trong chế độ trình chiếu.
   Repo dự kiến: teleprompter-desk
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/teleprompter/
 
 - **IDEA-004 — Sổ nối cảnh** (Hàng chờ)
   Ghi trang phục, vị trí vật dụng và ảnh tham chiếu do người dùng đưa vào cho từng take để tránh sai nối cảnh.
   Repo dự kiến: continuity-notebook
 
-- **IDEA-005 — Danh sách B-roll** (Đang xây)
+- **IDEA-005 — Danh sách B-roll** (Đã xong)
   Tách chủ đề thành cảnh minh họa, gắn trạng thái đã quay và xuất danh sách theo địa điểm.
   Repo dự kiến: broll-checklist
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/broll/
 
-- **IDEA-006 — Thẻ phỏng vấn** (Đang xây)
+- **IDEA-006 — Thẻ phỏng vấn** (Đã xong)
   Chia câu hỏi thành vòng mở đầu, đào sâu và kết; tạo bộ thẻ in với ô ghi câu hỏi tiếp nối.
   Repo dự kiến: interview-cue-cards
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/interview/
 
 - **IDEA-007 — Bản nhịp câu chuyện** (Hàng chờ)
   Sắp xếp mở đầu, trở ngại, bước ngoặt và kết thúc trên trục thời gian; tính tỷ lệ mỗi đoạn.
