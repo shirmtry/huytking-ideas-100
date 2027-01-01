@@ -1,0 +1,10 @@
+{
+  "name": "huytking-interview-cue-cards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Soạn câu hỏi phỏng vấn và in bộ thẻ dẫn chuyện tiếng Việt",
+  "scripts": {"test":"node --test tests/*.test.mjs","build":"node scripts/build.mjs","start":"node scripts/serve.mjs","test:browser":"node ../../node_modules/@playwright/test/cli.js test --config ../../playwright.config.mjs interview.spec.mjs"},
+  "engines": {"node":">=22"}
+}

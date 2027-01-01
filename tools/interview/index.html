@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#283c38"><meta name="description" content="Soạn thẻ câu hỏi phỏng vấn theo ba vòng mở đầu, đào sâu, khép lại. Tự lưu, sao lưu JSON và in thẻ với chỗ ghi câu hỏi tiếp nối."><title>Thẻ phỏng vấn · HUYTKING</title><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./styles.css"><script type="module" src="./src/app.mjs"></script></head>
+<body>
+<a class="skip" href="#workspace">Đến bộ câu hỏi</a>
+<header><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">“</span><span>HUYTKING<small>THẺ PHỎNG VẤN</small></span></a><a class="back-link" href="../../">← Kho công cụ</a></header>
+<main>
+<section class="hero"><div><p class="eyebrow">BẮT ĐẦU BẰNG MỘT CÂU HỎI HAY</p><h1>Để cuộc trò chuyện<br><em>đi xa hơn.</em></h1><p class="intro">Một bộ thẻ gọn gàng để bạn lắng nghe nhiều hơn.<br>Mở đầu tự nhiên, đào sâu có hướng, khép lại có dư âm.</p></div><aside class="hero-note"><span class="quote" aria-hidden="true">“</span><p>Chuẩn bị câu hỏi.<br>Chừa chỗ cho bất ngờ.</p><span id="question-total">4 câu hỏi · 3 vòng trò chuyện</span></aside></section>
+<section id="workspace" aria-label="Dự án phỏng vấn">
+<div class="project-heading"><p class="eyebrow">CUỘC TRÒ CHUYỆN CỦA BẠN</p><span id="save-status" role="status">Đang mở bản nháp…</span></div>
+<div class="project-fields"><label class="title-field">Tên dự án <span aria-hidden="true">*</span><input id="project-title" maxlength="120" required autocomplete="off"></label><label>Người được phỏng vấn<input id="project-guest" maxlength="120" placeholder="Tên, vai trò hoặc cách bạn muốn giới thiệu" autocomplete="off"></label><label class="objective-field">Mục tiêu cuộc trò chuyện<textarea id="project-objective" maxlength="500" rows="2" placeholder="Bạn muốn người nghe mang theo điều gì sau cuộc trò chuyện?"></textarea></label></div>
+<div class="toolbar"><button class="button primary" id="add-question">＋ Thêm câu hỏi</button><button class="button" id="new-project">Dự án mới</button><button class="button" id="export-project">Sao lưu JSON</button><button class="button" id="import-project">Mở JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden><button class="button" id="print-cards">In thẻ / Lưu PDF</button></div>
+<p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+<div class="board" id="question-board" aria-label="Ba vòng câu hỏi"></div>
+<div class="workspace-note"><span>Dùng ↑ ↓ để sắp xếp trong từng vòng; đổi vòng trong Sửa.</span><span>TỐI ĐA 200 CÂU HỎI</span></div>
+</section>
+<section class="how-to" aria-label="Gợi ý sử dụng"><article><span>01 / TRƯỚC BUỔI NÓI CHUYỆN</span><h2>Chọn một hướng đi.</h2><p>Ghi mục tiêu, xếp các câu hỏi thành ba vòng. Mỗi thẻ nên giữ một ý chính.</p></article><article><span>02 / TRONG LÚC LẮNG NGHE</span><h2>Đi theo điều vừa nghe.</h2><p>Dùng ô câu hỏi tiếp nối để ghi một chi tiết cần làm rõ. Bạn có thể rời thứ tự đã soạn.</p></article><article><span>03 / MANG THEO MỘT BỘ THẺ</span><h2>Chừa chỗ để ghi tay.</h2><p>Bản in giữ câu hỏi tiếp nối và thêm dòng trống cho ghi chú ngay tại buổi phỏng vấn.</p></article></section>
+</main>
+<section id="print-area"></section>
+<footer><span>HUYTKING / THẺ PHỎNG VẤN</span><p>Xử lý trên thiết bị · Tự lưu trong trình duyệt này · Sao lưu JSON để chuyển máy.</p></footer>
+<dialog id="question-dialog" aria-labelledby="dialog-heading"><form id="question-form"><div class="dialog-top"><div><p class="eyebrow">MỘT CÁNH CỬA VÀO CÂU CHUYỆN</p><h2 id="dialog-heading">Thêm câu hỏi</h2></div><button type="button" class="close" id="close-question" aria-label="Đóng biểu mẫu">×</button></div><label>Vòng trò chuyện<select id="question-group"><option value="opening">Mở đầu</option><option value="deep">Đào sâu</option><option value="closing">Khép lại</option></select></label><label>Câu hỏi <span aria-hidden="true">*</span><textarea id="question-prompt" maxlength="1000" rows="4" required placeholder="Mời người đối diện kể lại một trải nghiệm cụ thể…"></textarea></label><label>Câu hỏi tiếp nối / Ghi chú<textarea id="question-follow-up" maxlength="1000" rows="3" placeholder="Bạn muốn làm rõ chi tiết nào? Có ví dụ nào để hỏi thêm?"></textarea></label><p id="form-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><span>* Thông tin cần có</span><button class="button" id="cancel-question" type="button">Hủy</button><button class="button primary" type="submit">Lưu câu hỏi</button></div></form></dialog>
+<dialog id="confirm-dialog" aria-labelledby="confirm-heading"><form method="dialog"><h2 id="confirm-heading">Xác nhận</h2><p id="confirm-message"></p><div class="dialog-actions"><button class="button" value="cancel">Hủy</button><button class="button primary" id="confirm-action" value="confirm">Xác nhận</button></div></form></dialog>
+<noscript><p class="notice">Cần bật JavaScript để soạn và lưu bộ câu hỏi.</p></noscript>
+</body>
+</html>
