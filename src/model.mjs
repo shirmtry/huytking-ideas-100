@@ -8,7 +8,21 @@ export function publicLink(value, kind) {
     return url.hostname === (kind === 'repo' ? 'github.com' : 'shirmtry.github.io') && pattern.test(url.pathname) ? url.href : null;
   } catch { return null; }
 }
-export const integratedTools = { 'huytking-utm-builder': 'utm', 'teleprompter-desk': 'teleprompter', 'broll-checklist': 'broll', 'interview-cue-cards': 'interview' };
+export const integratedTools = {
+  'huytking-utm-builder': 'utm', 'teleprompter-desk': 'teleprompter', 'broll-checklist': 'broll', 'interview-cue-cards': 'interview',
+  'continuity-notebook': 'continuity-notebook',
+  'story-beat-board': 'story-beat-board',
+  'take-logbook': 'take-logbook',
+  'location-call-sheet': 'location-call-sheet',
+  'video-loop-planner': 'video-loop-planner',
+  'headline-ab-desk': 'headline-ab-desk',
+  'landing-brief-builder': 'landing-brief-builder',
+  'launch-calendar': 'launch-calendar',
+  'audience-persona-cards': 'audience-persona-cards',
+  'faq-workshop': 'faq-workshop',
+  'positioning-matrix': 'positioning-matrix',
+  'email-subject-preview': 'email-subject-preview'
+};
 export function releaseLocation(slug) {
   if (Object.hasOwn(integratedTools, slug)) return { repository: 'huytking-ideas-100', path: 'huytking-ideas-100/tools/' + integratedTools[slug] + '/' };
   return { repository: slug, path: slug + '/' };

@@ -1,4 +1,4 @@
-import { mkdir, copyFile, writeFile, readFile, cp, rm } from 'node:fs/promises';
+import { mkdir, copyFile, writeFile, readFile, cp, rm, access } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { resolve, relative, sep } from 'node:path';
 import { ideas } from '../data/ideas.mjs';
@@ -19,8 +19,15 @@ await copyFile('data/exclusions.json', 'dist/data/exclusions.json');
 await writeFile('dist/.nojekyll', '');
 await mkdir('dist/tools',{recursive:true});
 for (const name of Object.values(integratedTools)) {
-  execFileSync(process.execPath,['scripts/build.mjs'],{cwd:resolve('tools', name),stdio:'inherit'});
-  await cp('tools/' + name + '/dist','dist/tools/' + name,{recursive:true});
+  const source = resolve('tools', name);
+  const hasBuild = await access(resolve(source, 'scripts/build.mjs')).then(() => true, () => false);
+  if (hasBuild) {
+    execFileSync(process.execPath,['scripts/build.mjs'],{cwd:source,stdio:'inherit'});
+    await cp(resolve(source, 'dist'), resolve('dist/tools', name), {recursive:true});
+  } else {
+    await access(resolve(source, 'index.html'));
+    await cp(source, resolve('dist/tools', name), {recursive:true, filter: path => !['node_modules','tests','.git','dist'].includes(path.split(sep).at(-1))});
+  }
 }
 const md = '# 100 ý tưởng mới · 01/01/2027\n\nDanh sách tự biên soạn. Các mục đã xuất bản được rút khỏi hàng chờ trên website.\n\n' + [...new Set(ideas.map(i=>i.category))].map(category => '## ' + category + '\n\n' + merged.filter(i=>i.category===category).map(i => '- **' + i.id + ' — ' + i.title + '** (' + (i.status==='done' ? 'Đã xong' : i.status==='building' ? 'Đang xây' : 'Hàng chờ') + ')\n  ' + i.summary + '\n  Repo dự kiến: ' + i.slug + (i.repo ? '\n  Repo public: ' + i.repo + '\n  Website: ' + i.website : '')).join('\n\n')).join('\n\n') + '\n';
 await writeFile('IDEAS.md', md);

@@ -1,6 +1,21 @@
 # HUYTKING · Từ ý tưởng đến công cụ dùng được
 
-Một bàn làm việc cho người làm nội dung: sửa phụ đề, lên cảnh quay, đọc kịch bản trước ống kính, theo dõi B-roll, chuẩn bị phỏng vấn và bàn giao link chiến dịch. Mở trình duyệt là làm được; không cần tài khoản.
+<!-- progress:start -->
+**6/100 done · 94 còn lại.** Chỉ tính 100 brief trong đợt này.
+
+[Backlog và batch triển khai](docs/backlog.md) · [Bằng chứng phát hành](data/completed.json)
+
+| ID | Công cụ đã xác minh | Bản chạy |
+| --- | --- | --- |
+| IDEA-001 | Bàn phụ đề SRT / VTT | [Mở công cụ](https://shirmtry.github.io/huytking-subtitle-studio/) |
+| IDEA-002 | Bảng cảnh quay | [Mở công cụ](https://shirmtry.github.io/huytking-shot-planner/) |
+| IDEA-003 | Máy nhắc lời trong trình duyệt | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/teleprompter/) |
+| IDEA-005 | Danh sách B-roll | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/broll/) |
+| IDEA-006 | Thẻ phỏng vấn | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/interview/) |
+| IDEA-011 | Tạo link chiến dịch UTM | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/utm/) |
+<!-- progress:end -->
+
+Một bàn công cụ cho nội dung, marketing, lập trình, tài liệu và học tương tác. Mỗi công cụ giải quyết một việc rõ ràng ngay trong trình duyệt; không cần tài khoản.
 
 **[Mở bàn công cụ và bảng 100 ý tưởng](https://shirmtry.github.io/huytking-ideas-100/)**
 
@@ -40,14 +55,14 @@ npm run test:e2e
 npm start
 ```
 
-Mở `http://127.0.0.1:4340`. Bản tĩnh tại `dist/` gồm dashboard và bốn công cụ trong `tools/`. Giao diện không cần CDN hay thư viện runtime. Playwright chỉ dùng khi kiểm thử.
+Mở `http://127.0.0.1:4340`. Bản tĩnh tại `dist/` gồm dashboard và các công cụ đã tích hợp trong `tools/`. Giao diện không cần CDN hay thư viện runtime. Playwright chỉ dùng khi kiểm thử.
 
 CI kiểm tra dữ liệu, logic từng công cụ, build và các luồng trình duyệt trên máy tính / điện thoại trước khi triển khai Pages. Repo phụ đề và cảnh quay có CI riêng.
 
 ## Cập nhật tiến độ
 
 1. Sửa `data/ideas.mjs`, giữ 100 ID và slug duy nhất.
-2. Công cụ tích hợp cần có vị trí trong `integratedTools` ở `src/model.mjs`, cùng thư mục có `scripts/build.mjs` và kiểm thử.
+2. Công cụ tích hợp cần có vị trí trong `integratedTools` ở `src/model.mjs`, thư mục `tools/<slug>/` và logic/Playwright test riêng. Công cụ tĩnh được copy trực tiếp; công cụ đã có `scripts/build.mjs` tiếp tục dùng build của nó.
 3. Kiểm thử, commit và push mã nguồn. Sau khi CI và Pages thành công tại commit đó, xác minh các slug:
 
    ```powershell

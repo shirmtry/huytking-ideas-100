@@ -12,7 +12,13 @@ function render() {
   const pending = pendingIdeas(ideas, completed), done = completed.filter(isReleased), list = visible();
   $('pending-count').textContent = pending.length; $('done-count').textContent = done.length; $('pending-tab-count').textContent = pending.length; $('done-tab-count').textContent = done.length;
   const progress = batchProgress(ideas, completed);
-  $('batch-progress').textContent = progress.done + ' / ' + progress.total + ' ý tưởng trong đợt đã xuất bản · ' + (done.length - progress.done) + ' công cụ từ đợt trước.';
+  $('batch-progress').textContent = progress.done + ' / ' + progress.total + ' ý tưởng đã xong · ' + (progress.total - progress.done) + ' còn lại · ' + (done.length - progress.done) + ' công cụ từ đợt trước.';
+  const shortcuts = document.querySelector('.launches nav');
+  shortcuts.replaceChildren();
+  for (const idea of ideas) {
+    const release = done.find(item => item.slug === idea.slug);
+    if (release) shortcuts.append(anchor(idea.title + ' ↗', release.website, 'site'));
+  }
   if (loaded) { try { history.replaceState(null, '', location.pathname + viewQuery({ tab, query: $('search').value, category: $('category').value, savedOnly: $('saved-only').checked }) + location.hash); } catch {} }
   $('tab-pending').setAttribute('aria-pressed', String(tab === 'pending')); $('tab-done').setAttribute('aria-pressed', String(tab === 'done'));
   $('results').textContent = list.length + ' / ' + (tab === 'pending' ? pending.length : done.length) + ' mục · ' + (tab === 'pending' ? 'Hàng chờ' : 'Đã xong');
