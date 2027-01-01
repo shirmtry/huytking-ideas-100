@@ -1,5 +1,7 @@
 # HUYTKING · Từ ý tưởng đến công cụ dùng được
 
+[![100/100 verified](https://img.shields.io/badge/tools-100%2F100%20verified-brightgreen)](docs/VALIDATION.md) · [Kiểm chứng v1.0.0](docs/RELEASE-1.0.0.md) · [Dashboard](https://shirmtry.github.io/huytking-ideas-100/)
+
 <!-- progress:start -->
 **100/100 done · 0 còn lại.** Chỉ tính 100 brief trong đợt này.
 
