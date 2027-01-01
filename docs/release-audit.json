@@ -1,0 +1,1120 @@
+{
+  "recordedAt": "2027-01-01T13:09:00.488Z",
+  "applicationCommit": "d3af55876b1859137a6b516e7a55d191ad534be5",
+  "logic": {
+    "passed": 329,
+    "failed": 0,
+    "skipped": 0,
+    "log": ".tmp/handoff-logic.log"
+  },
+  "build": {
+    "integrated": 98,
+    "standalone": [
+      "huytking-subtitle-studio",
+      "huytking-shot-planner"
+    ]
+  },
+  "playwright": {
+    "stats": {
+      "startTime": "2027-01-01T12:55:52.526Z",
+      "duration": 462379.028,
+      "expected": 430,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "errors": []
+  },
+  "ci": {
+    "conclusion": "success",
+    "databaseId": 53142384874,
+    "headSha": "d3af55876b1859137a6b516e7a55d191ad534be5",
+    "jobs": [
+      {
+        "completedAt": "2027-01-01T13:06:39Z",
+        "conclusion": "success",
+        "databaseId": 164562852555,
+        "name": "test",
+        "startedAt": "2027-01-01T13:04:07Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2027-01-01T13:04:10Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2027-01-01T13:04:08Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:04:10Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2027-01-01T13:04:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:04:12Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "startedAt": "2027-01-01T13:04:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:04:13Z",
+            "conclusion": "success",
+            "name": "Run npm ci",
+            "number": 4,
+            "startedAt": "2027-01-01T13:04:12Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:04:15Z",
+            "conclusion": "success",
+            "name": "Run npm test",
+            "number": 5,
+            "startedAt": "2027-01-01T13:04:13Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:04:16Z",
+            "conclusion": "success",
+            "name": "Run npm run build",
+            "number": 6,
+            "startedAt": "2027-01-01T13:04:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:04:33Z",
+            "conclusion": "success",
+            "name": "Run npx playwright install --with-deps chromium",
+            "number": 7,
+            "startedAt": "2027-01-01T13:04:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:06:35Z",
+            "conclusion": "success",
+            "name": "Run npm run test:e2e",
+            "number": 8,
+            "startedAt": "2027-01-01T13:04:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:06:37Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-pages-artifact@v3",
+            "number": 9,
+            "startedAt": "2027-01-01T13:06:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:06:37Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 17,
+            "startedAt": "2027-01-01T13:06:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:06:37Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 18,
+            "startedAt": "2027-01-01T13:06:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:06:37Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "startedAt": "2027-01-01T13:06:37Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/shirmtry/huytking-ideas-100/actions/runs/53142384874/job/164562852555"
+      },
+      {
+        "completedAt": "2027-01-01T13:06:54Z",
+        "conclusion": "success",
+        "databaseId": 164563769463,
+        "name": "deploy",
+        "startedAt": "2027-01-01T13:06:43Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2027-01-01T13:06:45Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2027-01-01T13:06:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:06:45Z",
+            "conclusion": "success",
+            "name": "Run actions/configure-pages@v5",
+            "number": 2,
+            "startedAt": "2027-01-01T13:06:45Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:06:52Z",
+            "conclusion": "success",
+            "name": "Run actions/deploy-pages@v4",
+            "number": 3,
+            "startedAt": "2027-01-01T13:06:45Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2027-01-01T13:06:52Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 4,
+            "startedAt": "2027-01-01T13:06:52Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/shirmtry/huytking-ideas-100/actions/runs/53142384874/job/164563769463"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/shirmtry/huytking-ideas-100/actions/runs/53142384874"
+  },
+  "releases": {
+    "checkedAt": "2027-01-01T13:08:08.153Z",
+    "sourceCommit": "d3af55876b1859137a6b516e7a55d191ad534be5",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/verify-releases.mjs",
+      "huytking-subtitle-studio",
+      "huytking-shot-planner",
+      "teleprompter-desk",
+      "continuity-notebook",
+      "broll-checklist",
+      "interview-cue-cards",
+      "story-beat-board",
+      "take-logbook",
+      "location-call-sheet",
+      "video-loop-planner",
+      "huytking-utm-builder",
+      "headline-ab-desk",
+      "landing-brief-builder",
+      "launch-calendar",
+      "audience-persona-cards",
+      "faq-workshop",
+      "positioning-matrix",
+      "email-subject-preview",
+      "testimonial-cards",
+      "content-repurpose-map",
+      "json-schema-workshop",
+      "yaml-json-bridge",
+      "sql-query-canvas",
+      "cron-calendar-preview",
+      "semver-release-planner",
+      "api-request-notebook",
+      "http-status-cards",
+      "css-easing-lab",
+      "css-grid-blueprint",
+      "openapi-reader",
+      "meeting-decision-log",
+      "sop-builder",
+      "changelog-composer",
+      "weekly-report-desk",
+      "bilingual-glossary",
+      "reference-shelf",
+      "document-review-checklist",
+      "booklet-imposition",
+      "outline-inspector",
+      "evidence-matrix",
+      "jsonl-inspector",
+      "json-redaction-desk",
+      "log-timeline",
+      "sensor-gap-checker",
+      "geojson-inspector",
+      "fixture-data-garden",
+      "timezone-meeting-grid",
+      "date-format-inspector",
+      "unicode-inspector",
+      "dimensional-analysis-lab",
+      "fair-rota-planner",
+      "skill-swap-board",
+      "volunteer-coverage",
+      "club-equipment-booking",
+      "event-seating-desk",
+      "weighted-choice-board",
+      "retrospective-board",
+      "room-usage-planner",
+      "reading-circle-cards",
+      "community-info-kiosk",
+      "paper-box-dieline",
+      "wood-cut-list",
+      "cross-stitch-grid",
+      "origami-instruction-cards",
+      "balcony-garden-layout",
+      "seed-sowing-calendar",
+      "bead-pattern-designer",
+      "paper-fold-calculator",
+      "fabric-cut-layout",
+      "display-shelf-planner",
+      "reading-ruler",
+      "readability-type-preview",
+      "alt-text-inventory",
+      "keyboard-audit-log",
+      "caption-style-preview",
+      "reduced-motion-gallery",
+      "color-vision-preview",
+      "accessible-table-builder",
+      "plain-language-review",
+      "landmark-outline",
+      "spacing-scale-studio",
+      "fluid-type-designer",
+      "css-shadow-workbench",
+      "radius-sketchbook",
+      "css-pattern-loom",
+      "icon-manifest-builder",
+      "responsive-frame-desk",
+      "svg-sprite-browser",
+      "design-token-mapper",
+      "print-grid-generator",
+      "sorting-steps-lab",
+      "state-machine-playground",
+      "logic-gate-sandbox",
+      "cellular-automata-garden",
+      "probability-bag-lab",
+      "geometry-transform-lab",
+      "fraction-strips",
+      "graph-path-explorer",
+      "stack-machine-lab",
+      "balance-beam-simulator"
+    ],
+    "exitCode": 0,
+    "requested": 100,
+    "verifiedThisRun": 100,
+    "failedThisRun": [],
+    "progress": {
+      "total": 100,
+      "done": 100
+    }
+  },
+  "newlines": {
+    "policy": "* text=auto eol=lf",
+    "groups": [
+      {
+        "batch": 2,
+        "ids": [
+          "IDEA-019",
+          "IDEA-030"
+        ],
+        "tools": 12,
+        "files": 62,
+        "filesNormalized": 12,
+        "originalCRLF": 0,
+        "remainingCR": 0,
+        "slugs": [
+          "testimonial-cards",
+          "content-repurpose-map",
+          "json-schema-workshop",
+          "yaml-json-bridge",
+          "sql-query-canvas",
+          "cron-calendar-preview",
+          "semver-release-planner",
+          "api-request-notebook",
+          "http-status-cards",
+          "css-easing-lab",
+          "css-grid-blueprint",
+          "openapi-reader"
+        ]
+      },
+      {
+        "batch": 3,
+        "ids": [
+          "IDEA-031",
+          "IDEA-042"
+        ],
+        "tools": 12,
+        "files": 50,
+        "filesNormalized": 2,
+        "originalCRLF": 0,
+        "remainingCR": 0,
+        "slugs": [
+          "meeting-decision-log",
+          "sop-builder",
+          "changelog-composer",
+          "weekly-report-desk",
+          "bilingual-glossary",
+          "reference-shelf",
+          "document-review-checklist",
+          "booklet-imposition",
+          "outline-inspector",
+          "evidence-matrix",
+          "jsonl-inspector",
+          "json-redaction-desk"
+        ]
+      },
+      {
+        "batch": 4,
+        "ids": [
+          "IDEA-043",
+          "IDEA-054"
+        ],
+        "tools": 12,
+        "files": 60,
+        "filesNormalized": 4,
+        "originalCRLF": 0,
+        "remainingCR": 0,
+        "slugs": [
+          "log-timeline",
+          "sensor-gap-checker",
+          "geojson-inspector",
+          "fixture-data-garden",
+          "timezone-meeting-grid",
+          "date-format-inspector",
+          "unicode-inspector",
+          "dimensional-analysis-lab",
+          "fair-rota-planner",
+          "skill-swap-board",
+          "volunteer-coverage",
+          "club-equipment-booking"
+        ]
+      },
+      {
+        "batch": 5,
+        "ids": [
+          "IDEA-055",
+          "IDEA-066"
+        ],
+        "tools": 12,
+        "files": 60,
+        "filesNormalized": 0,
+        "originalCRLF": 0,
+        "remainingCR": 0,
+        "slugs": [
+          "event-seating-desk",
+          "weighted-choice-board",
+          "retrospective-board",
+          "room-usage-planner",
+          "reading-circle-cards",
+          "community-info-kiosk",
+          "paper-box-dieline",
+          "wood-cut-list",
+          "cross-stitch-grid",
+          "origami-instruction-cards",
+          "balcony-garden-layout",
+          "seed-sowing-calendar"
+        ]
+      },
+      {
+        "batch": 6,
+        "ids": [
+          "IDEA-067",
+          "IDEA-078"
+        ],
+        "tools": 12,
+        "files": 60,
+        "filesNormalized": 40,
+        "originalCRLF": 0,
+        "remainingCR": 0,
+        "slugs": [
+          "bead-pattern-designer",
+          "paper-fold-calculator",
+          "fabric-cut-layout",
+          "display-shelf-planner",
+          "reading-ruler",
+          "readability-type-preview",
+          "alt-text-inventory",
+          "keyboard-audit-log",
+          "caption-style-preview",
+          "reduced-motion-gallery",
+          "color-vision-preview",
+          "accessible-table-builder"
+        ]
+      },
+      {
+        "batch": 7,
+        "ids": [
+          "IDEA-079",
+          "IDEA-090"
+        ],
+        "tools": 12,
+        "files": 50,
+        "filesNormalized": 11,
+        "originalCRLF": 0,
+        "remainingCR": 0,
+        "slugs": [
+          "plain-language-review",
+          "landmark-outline",
+          "spacing-scale-studio",
+          "fluid-type-designer",
+          "css-shadow-workbench",
+          "radius-sketchbook",
+          "css-pattern-loom",
+          "icon-manifest-builder",
+          "responsive-frame-desk",
+          "svg-sprite-browser",
+          "design-token-mapper",
+          "print-grid-generator"
+        ]
+      },
+      {
+        "batch": 8,
+        "ids": [
+          "IDEA-091",
+          "IDEA-100"
+        ],
+        "tools": 10,
+        "files": 50,
+        "filesNormalized": 45,
+        "originalCRLF": 0,
+        "remainingCR": 0,
+        "slugs": [
+          "sorting-steps-lab",
+          "state-machine-playground",
+          "logic-gate-sandbox",
+          "cellular-automata-garden",
+          "probability-bag-lab",
+          "geometry-transform-lab",
+          "fraction-strips",
+          "graph-path-explorer",
+          "stack-machine-lab",
+          "balance-beam-simulator"
+        ]
+      }
+    ]
+  },
+  "handoffCorrection": {
+    "oldLog": ".tmp/final-browser.log",
+    "progressLine": 397,
+    "progress": "[372/430]",
+    "resultLine": 456,
+    "result": "430 passed (4.7m)",
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "liveBrowser": {
+    "checkedAt": "2027-01-01T13:15:02.632Z",
+    "commit": "d3af55876b1859137a6b516e7a55d191ad534be5",
+    "url": "https://shirmtry.github.io/huytking-ideas-100/",
+    "results": [
+      {
+        "slug": "interview-cue-cards",
+        "status": "pass",
+        "title": "Thẻ phỏng vấn · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "teleprompter-desk",
+        "status": "pass",
+        "title": "Máy nhắc lời · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "huytking-utm-builder",
+        "status": "pass",
+        "title": "Gắn Link — UTM Builder · Huytking",
+        "httpStatus": 200
+      },
+      {
+        "slug": "broll-checklist",
+        "status": "pass",
+        "title": "Đủ Cảnh · B-roll checklist · Huytking",
+        "httpStatus": 200
+      },
+      {
+        "slug": "location-call-sheet",
+        "status": "pass",
+        "title": "Kế hoạch quay theo địa điểm · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "continuity-notebook",
+        "status": "pass",
+        "title": "Sổ nối cảnh · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "story-beat-board",
+        "status": "pass",
+        "title": "Bản nhịp câu chuyện · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "take-logbook",
+        "status": "pass",
+        "title": "Nhật ký take quay · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "launch-calendar",
+        "status": "pass",
+        "title": "Lịch ra mắt sản phẩm · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "video-loop-planner",
+        "status": "pass",
+        "title": "Bản đồ vòng lặp video · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "headline-ab-desk",
+        "status": "pass",
+        "title": "Phòng thử tiêu đề A/B · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "landing-brief-builder",
+        "status": "pass",
+        "title": "Bản mô tả landing page · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "audience-persona-cards",
+        "status": "pass",
+        "title": "Thẻ chân dung khách hàng · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "email-subject-preview",
+        "status": "pass",
+        "title": "Thử dòng tiêu đề email · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "faq-workshop",
+        "status": "pass",
+        "title": "Bộ biên soạn FAQ · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "positioning-matrix",
+        "status": "pass",
+        "title": "Ma trận định vị sản phẩm · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "testimonial-cards",
+        "status": "pass",
+        "title": "Bộ thẻ lời chứng thực · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "content-repurpose-map",
+        "status": "pass",
+        "title": "Bản tái sử dụng nội dung · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "json-schema-workshop",
+        "status": "pass",
+        "title": "Thiết kế JSON Schema · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "sql-query-canvas",
+        "status": "pass",
+        "title": "Bàn dựng câu SQL · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "yaml-json-bridge",
+        "status": "pass",
+        "title": "Chuyển YAML và JSON · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "semver-release-planner",
+        "status": "pass",
+        "title": "Lập phiên bản SemVer · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "http-status-cards",
+        "status": "pass",
+        "title": "Tra mã trạng thái HTTP · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "cron-calendar-preview",
+        "status": "pass",
+        "title": "Lịch chạy cron trực quan · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "api-request-notebook",
+        "status": "pass",
+        "title": "Sổ yêu cầu API · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "css-easing-lab",
+        "status": "pass",
+        "title": "Phòng chuyển động CSS · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "css-grid-blueprint",
+        "status": "pass",
+        "title": "Sân chơi CSS Grid · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "sop-builder",
+        "status": "pass",
+        "title": "Bộ dựng quy trình SOP · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "changelog-composer",
+        "status": "pass",
+        "title": "Biên tập changelog · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "meeting-decision-log",
+        "status": "pass",
+        "title": "Sổ quyết định cuộc họp · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "openapi-reader",
+        "status": "pass",
+        "title": "Đọc đặc tả OpenAPI · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "bilingual-glossary",
+        "status": "pass",
+        "title": "Từ điển thuật ngữ song ngữ · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "document-review-checklist",
+        "status": "pass",
+        "title": "Kiểm tra chất lượng tài liệu · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "reference-shelf",
+        "status": "pass",
+        "title": "Sổ nguồn tham khảo · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "weekly-report-desk",
+        "status": "pass",
+        "title": "Khung báo cáo tuần · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "jsonl-inspector",
+        "status": "pass",
+        "title": "Khám phá JSON Lines · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "outline-inspector",
+        "status": "pass",
+        "title": "Kiểm tra cấu trúc đề mục · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "evidence-matrix",
+        "status": "pass",
+        "title": "Bảng bằng chứng nghiên cứu · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "booklet-imposition",
+        "status": "pass",
+        "title": "Sắp trang booklet · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "geojson-inspector",
+        "status": "pass",
+        "title": "Khám phá GeoJSON · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "json-redaction-desk",
+        "status": "pass",
+        "title": "Ẩn danh dữ liệu JSON · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "log-timeline",
+        "status": "pass",
+        "title": "Dòng thời gian nhật ký · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "sensor-gap-checker",
+        "status": "pass",
+        "title": "Kiểm tra lỗ hổng chuỗi đo · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "unicode-inspector",
+        "status": "pass",
+        "title": "Kính soi Unicode · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "fixture-data-garden",
+        "status": "pass",
+        "title": "Tạo dữ liệu giả có seed · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "volunteer-coverage",
+        "status": "pass",
+        "title": "Phủ ca tình nguyện · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "timezone-meeting-grid",
+        "status": "pass",
+        "title": "Bàn hẹn nhiều múi giờ · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "date-format-inspector",
+        "status": "pass",
+        "title": "Kiểm tra định dạng ngày · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "dimensional-analysis-lab",
+        "status": "pass",
+        "title": "Phòng phân tích đơn vị · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "retrospective-board",
+        "status": "pass",
+        "title": "Bàn nhìn lại dự án · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "fair-rota-planner",
+        "status": "pass",
+        "title": "Chia lịch trực công bằng · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "skill-swap-board",
+        "status": "pass",
+        "title": "Bảng trao đổi kỹ năng · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "event-seating-desk",
+        "status": "pass",
+        "title": "Xếp chỗ sự kiện · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "club-equipment-booking",
+        "status": "pass",
+        "title": "Đặt mượn thiết bị câu lạc bộ · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "paper-box-dieline",
+        "status": "pass",
+        "title": "Dựng khuôn hộp giấy · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "weighted-choice-board",
+        "status": "pass",
+        "title": "Bảng quyết định có trọng số · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "room-usage-planner",
+        "status": "pass",
+        "title": "Lịch sử dụng không gian · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "reading-circle-cards",
+        "status": "pass",
+        "title": "Bộ câu hỏi câu lạc bộ sách · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "balcony-garden-layout",
+        "status": "pass",
+        "title": "Sơ đồ vườn ban công · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "community-info-kiosk",
+        "status": "pass",
+        "title": "Kiosk hướng dẫn cộng đồng · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "cross-stitch-grid",
+        "status": "pass",
+        "title": "Bảng thêu pixel · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "wood-cut-list",
+        "status": "pass",
+        "title": "Tối ưu danh sách cắt gỗ · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "fabric-cut-layout",
+        "status": "pass",
+        "title": "Xếp vải theo rập chữ nhật · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "origami-instruction-cards",
+        "status": "pass",
+        "title": "Thẻ bước gấp giấy · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "alt-text-inventory",
+        "status": "pass",
+        "title": "Sổ kiểm kê alt text · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "seed-sowing-calendar",
+        "status": "pass",
+        "title": "Lịch gieo hạt tùy chỉnh · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "bead-pattern-designer",
+        "status": "pass",
+        "title": "Dệt mẫu hạt cườm · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "color-vision-preview",
+        "status": "pass",
+        "title": "Mô phỏng nhận biết màu · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "display-shelf-planner",
+        "status": "pass",
+        "title": "Bản bố trí góc trưng bày · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "paper-fold-calculator",
+        "status": "pass",
+        "title": "Tính khổ giấy sau gấp · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "reading-ruler",
+        "status": "pass",
+        "title": "Thước đọc trên màn hình · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "spacing-scale-studio",
+        "status": "pass",
+        "title": "Thang khoảng cách thiết kế · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "keyboard-audit-log",
+        "status": "pass",
+        "title": "Nhật ký kiểm tra bàn phím · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "caption-style-preview",
+        "status": "pass",
+        "title": "Thử chủ đề phụ đề · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "readability-type-preview",
+        "status": "pass",
+        "title": "Bàn thử kiểu chữ dễ đọc · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "css-pattern-loom",
+        "status": "pass",
+        "title": "Tạo họa tiết nền CSS · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "accessible-table-builder",
+        "status": "pass",
+        "title": "Soạn bảng HTML có chú thích · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "plain-language-review",
+        "status": "pass",
+        "title": "Checklist ngôn ngữ rõ ràng · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "design-token-mapper",
+        "status": "pass",
+        "title": "Ánh xạ design token · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "reduced-motion-gallery",
+        "status": "pass",
+        "title": "Thử tùy chọn giảm chuyển động · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "fluid-type-designer",
+        "status": "pass",
+        "title": "Chữ co giãn theo màn hình · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "css-shadow-workbench",
+        "status": "pass",
+        "title": "Bàn thiết kế bóng CSS · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "landmark-outline",
+        "status": "pass",
+        "title": "Sơ đồ điểm mốc trang · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "logic-gate-sandbox",
+        "status": "pass",
+        "title": "Mạch cổng logic · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "icon-manifest-builder",
+        "status": "pass",
+        "title": "Quản lý manifest biểu tượng · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "radius-sketchbook",
+        "status": "pass",
+        "title": "Phác hình border-radius · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "responsive-frame-desk",
+        "status": "pass",
+        "title": "Khung thử responsive · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "svg-sprite-browser",
+        "status": "pass",
+        "title": "Duyệt SVG sprite · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "print-grid-generator",
+        "status": "pass",
+        "title": "Lưới dàn trang in · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "fraction-strips",
+        "status": "pass",
+        "title": "Thanh phân số tương tác · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "sorting-steps-lab",
+        "status": "pass",
+        "title": "Bước chạy thuật toán sắp xếp · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "cellular-automata-garden",
+        "status": "pass",
+        "title": "Vườn tự động tế bào · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "state-machine-playground",
+        "status": "pass",
+        "title": "Máy trạng thái hữu hạn · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "probability-bag-lab",
+        "status": "pass",
+        "title": "Mô phỏng túi xác suất · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "graph-path-explorer",
+        "status": "pass",
+        "title": "Tìm đường trên đồ thị · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "geometry-transform-lab",
+        "status": "pass",
+        "title": "Biến hình tọa độ · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "stack-machine-lab",
+        "status": "pass",
+        "title": "Máy ảo ngăn xếp nhỏ · HUYTKING",
+        "httpStatus": 200
+      },
+      {
+        "slug": "balance-beam-simulator",
+        "status": "pass",
+        "title": "Sân chơi cân bằng lực · HUYTKING",
+        "httpStatus": 200
+      }
+    ],
+    "workerErrors": []
+  },
+  "progressDashboard": {
+    "startTime": "2027-01-01T13:10:22.442Z",
+    "duration": 15068.779000000002,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "liveVerifierCorrections": {
+    "initialAttempt": {
+      "log": ".tmp/handoff-live-browser.log",
+      "issue": "Harness attempted backup downloads before UTM and Teleprompter had content; unhandled download rejection aborted the check."
+    },
+    "firstRepair": {
+      "log": ".tmp/handoff-live-browser-rerun.log",
+      "passed": 97,
+      "failed": 1,
+      "issue": "Landing Brief Builder also requires a saved brief before JSON backup."
+    },
+    "finalAttempt": {
+      "log": ".tmp/handoff-live-browser-final.log",
+      "passed": 98,
+      "failed": 0
+    },
+    "correction": "Seed the three tools through their UI, verify the seeded data in downloaded backups, and handle click/download promises together."
+  }
+}

@@ -1,7 +1,7 @@
 # HUYTKING · Từ ý tưởng đến công cụ dùng được
 
 <!-- progress:start -->
-**18/100 done · 82 còn lại.** Chỉ tính 100 brief trong đợt này.
+**100/100 done · 0 còn lại.** Chỉ tính 100 brief trong đợt này.
 
 [Backlog và batch triển khai](docs/backlog.md) · [Bằng chứng phát hành](data/completed.json)
 
@@ -25,6 +25,88 @@
 | IDEA-016 | Bộ biên soạn FAQ | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/faq-workshop/) |
 | IDEA-017 | Ma trận định vị sản phẩm | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/positioning-matrix/) |
 | IDEA-018 | Thử dòng tiêu đề email | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/email-subject-preview/) |
+| IDEA-019 | Bộ thẻ lời chứng thực | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/testimonial-cards/) |
+| IDEA-020 | Bản tái sử dụng nội dung | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/content-repurpose-map/) |
+| IDEA-021 | Thiết kế JSON Schema | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/json-schema-workshop/) |
+| IDEA-022 | Chuyển YAML và JSON | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/yaml-json-bridge/) |
+| IDEA-023 | Bàn dựng câu SQL | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/sql-query-canvas/) |
+| IDEA-024 | Lịch chạy cron trực quan | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/cron-calendar-preview/) |
+| IDEA-025 | Lập phiên bản SemVer | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/semver-release-planner/) |
+| IDEA-026 | Sổ yêu cầu API | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/api-request-notebook/) |
+| IDEA-027 | Tra mã trạng thái HTTP | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/http-status-cards/) |
+| IDEA-028 | Phòng chuyển động CSS | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/css-easing-lab/) |
+| IDEA-029 | Sân chơi CSS Grid | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/css-grid-blueprint/) |
+| IDEA-030 | Đọc đặc tả OpenAPI | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/openapi-reader/) |
+| IDEA-031 | Sổ quyết định cuộc họp | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/meeting-decision-log/) |
+| IDEA-032 | Bộ dựng quy trình SOP | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/sop-builder/) |
+| IDEA-033 | Biên tập changelog | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/changelog-composer/) |
+| IDEA-034 | Khung báo cáo tuần | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/weekly-report-desk/) |
+| IDEA-035 | Từ điển thuật ngữ song ngữ | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/bilingual-glossary/) |
+| IDEA-036 | Sổ nguồn tham khảo | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/reference-shelf/) |
+| IDEA-037 | Kiểm tra chất lượng tài liệu | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/document-review-checklist/) |
+| IDEA-038 | Sắp trang booklet | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/booklet-imposition/) |
+| IDEA-039 | Kiểm tra cấu trúc đề mục | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/outline-inspector/) |
+| IDEA-040 | Bảng bằng chứng nghiên cứu | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/evidence-matrix/) |
+| IDEA-041 | Khám phá JSON Lines | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/jsonl-inspector/) |
+| IDEA-042 | Ẩn danh dữ liệu JSON | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/json-redaction-desk/) |
+| IDEA-043 | Dòng thời gian nhật ký | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/log-timeline/) |
+| IDEA-044 | Kiểm tra lỗ hổng chuỗi đo | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/sensor-gap-checker/) |
+| IDEA-045 | Khám phá GeoJSON | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/geojson-inspector/) |
+| IDEA-046 | Tạo dữ liệu giả có seed | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/fixture-data-garden/) |
+| IDEA-047 | Bàn hẹn nhiều múi giờ | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/timezone-meeting-grid/) |
+| IDEA-048 | Kiểm tra định dạng ngày | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/date-format-inspector/) |
+| IDEA-049 | Kính soi Unicode | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/unicode-inspector/) |
+| IDEA-050 | Phòng phân tích đơn vị | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/dimensional-analysis-lab/) |
+| IDEA-051 | Chia lịch trực công bằng | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/fair-rota-planner/) |
+| IDEA-052 | Bảng trao đổi kỹ năng | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/skill-swap-board/) |
+| IDEA-053 | Phủ ca tình nguyện | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/volunteer-coverage/) |
+| IDEA-054 | Đặt mượn thiết bị câu lạc bộ | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/club-equipment-booking/) |
+| IDEA-055 | Xếp chỗ sự kiện | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/event-seating-desk/) |
+| IDEA-056 | Bảng quyết định có trọng số | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/weighted-choice-board/) |
+| IDEA-057 | Bàn nhìn lại dự án | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/retrospective-board/) |
+| IDEA-058 | Lịch sử dụng không gian | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/room-usage-planner/) |
+| IDEA-059 | Bộ câu hỏi câu lạc bộ sách | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/reading-circle-cards/) |
+| IDEA-060 | Kiosk hướng dẫn cộng đồng | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/community-info-kiosk/) |
+| IDEA-061 | Dựng khuôn hộp giấy | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/paper-box-dieline/) |
+| IDEA-062 | Tối ưu danh sách cắt gỗ | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/wood-cut-list/) |
+| IDEA-063 | Bảng thêu pixel | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/cross-stitch-grid/) |
+| IDEA-064 | Thẻ bước gấp giấy | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/origami-instruction-cards/) |
+| IDEA-065 | Sơ đồ vườn ban công | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/balcony-garden-layout/) |
+| IDEA-066 | Lịch gieo hạt tùy chỉnh | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/seed-sowing-calendar/) |
+| IDEA-067 | Dệt mẫu hạt cườm | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/bead-pattern-designer/) |
+| IDEA-068 | Tính khổ giấy sau gấp | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/paper-fold-calculator/) |
+| IDEA-069 | Xếp vải theo rập chữ nhật | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/fabric-cut-layout/) |
+| IDEA-070 | Bản bố trí góc trưng bày | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/display-shelf-planner/) |
+| IDEA-071 | Thước đọc trên màn hình | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/reading-ruler/) |
+| IDEA-072 | Bàn thử kiểu chữ dễ đọc | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/readability-type-preview/) |
+| IDEA-073 | Sổ kiểm kê alt text | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/alt-text-inventory/) |
+| IDEA-074 | Nhật ký kiểm tra bàn phím | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/keyboard-audit-log/) |
+| IDEA-075 | Thử chủ đề phụ đề | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/caption-style-preview/) |
+| IDEA-076 | Thử tùy chọn giảm chuyển động | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/reduced-motion-gallery/) |
+| IDEA-077 | Mô phỏng nhận biết màu | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/color-vision-preview/) |
+| IDEA-078 | Soạn bảng HTML có chú thích | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/accessible-table-builder/) |
+| IDEA-079 | Checklist ngôn ngữ rõ ràng | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/plain-language-review/) |
+| IDEA-080 | Sơ đồ điểm mốc trang | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/landmark-outline/) |
+| IDEA-081 | Thang khoảng cách thiết kế | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/spacing-scale-studio/) |
+| IDEA-082 | Chữ co giãn theo màn hình | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/fluid-type-designer/) |
+| IDEA-083 | Bàn thiết kế bóng CSS | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/css-shadow-workbench/) |
+| IDEA-084 | Phác hình border-radius | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/radius-sketchbook/) |
+| IDEA-085 | Tạo họa tiết nền CSS | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/css-pattern-loom/) |
+| IDEA-086 | Quản lý manifest biểu tượng | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/icon-manifest-builder/) |
+| IDEA-087 | Khung thử responsive | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/responsive-frame-desk/) |
+| IDEA-088 | Duyệt SVG sprite | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/svg-sprite-browser/) |
+| IDEA-089 | Ánh xạ design token | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/design-token-mapper/) |
+| IDEA-090 | Lưới dàn trang in | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/print-grid-generator/) |
+| IDEA-091 | Bước chạy thuật toán sắp xếp | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/sorting-steps-lab/) |
+| IDEA-092 | Máy trạng thái hữu hạn | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/state-machine-playground/) |
+| IDEA-093 | Mạch cổng logic | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/logic-gate-sandbox/) |
+| IDEA-094 | Vườn tự động tế bào | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/cellular-automata-garden/) |
+| IDEA-095 | Mô phỏng túi xác suất | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/probability-bag-lab/) |
+| IDEA-096 | Biến hình tọa độ | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/geometry-transform-lab/) |
+| IDEA-097 | Thanh phân số tương tác | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/fraction-strips/) |
+| IDEA-098 | Tìm đường trên đồ thị | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/graph-path-explorer/) |
+| IDEA-099 | Máy ảo ngăn xếp nhỏ | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/stack-machine-lab/) |
+| IDEA-100 | Sân chơi cân bằng lực | [Mở công cụ](https://shirmtry.github.io/huytking-ideas-100/tools/balance-beam-simulator/) |
 <!-- progress:end -->
 
 Một bàn công cụ cho nội dung, marketing, lập trình, tài liệu và học tương tác. Mỗi công cụ giải quyết một việc rõ ràng ngay trong trình duyệt; không cần tài khoản.
@@ -67,7 +149,7 @@ npm run test:e2e
 npm start
 ```
 
-Mở `http://127.0.0.1:4340`. Bản tĩnh tại `dist/` gồm dashboard và các công cụ đã tích hợp trong `tools/`. Giao diện không cần CDN hay thư viện runtime. Playwright chỉ dùng khi kiểm thử.
+Mở `http://127.0.0.1:4340`. Bản tĩnh tại `dist/` gồm dashboard và các công cụ đã tích hợp trong `tools/`. Giao diện không cần CDN; thư viện YAML được đóng gói cục bộ cùng giấy phép. Playwright chỉ dùng khi kiểm thử.
 
 CI kiểm tra dữ liệu, logic từng công cụ, build và các luồng trình duyệt trên máy tính / điện thoại trước khi triển khai Pages. Repo phụ đề và cảnh quay có CI riêng.
 
