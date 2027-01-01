@@ -6,6 +6,8 @@ Một sổ ý tưởng có thể dùng ngay: **100 ý tưởng công cụ mới 
 
 **Danh sách đọc trên GitHub:** [IDEAS.md](IDEAS.md)
 
+Đợt triển khai đầu: **3/100 ý tưởng mới đã hoàn thành, 97 mục còn trong hàng chờ**. Mục “Đã xong” có thêm 7 công cụ đã xuất bản từ trước, tổng cộng 10 link công cụ đã được xác minh. Toàn bộ 100 brief vẫn nằm trong IDEAS.md để tra cứu.
+
 ## Theo dõi tiến độ
 
 “Hàng chờ” tự loại các mục đã được xác minh xuất bản. “Đã xong” giữ link repo public và website, cùng commit, thời điểm kiểm tra và kết quả CI trong [data/completed.json](data/completed.json). Danh sách này gồm các công cụ từ đợt trước và công cụ mới của đợt 100 ý tưởng; các công cụ cũ không tính vào 100 ý tưởng mới.

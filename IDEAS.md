@@ -50,9 +50,11 @@ Danh sách tự biên soạn. Các mục đã xuất bản được rút khỏi 
 
 ## Marketing & nội dung
 
-- **IDEA-011 — Tạo link chiến dịch UTM** (Đang xây)
+- **IDEA-011 — Tạo link chiến dịch UTM** (Đã xong)
   Tạo và lưu URL chiến dịch, giữ query có sẵn, xuất CSV để bàn giao link theo kênh.
   Repo dự kiến: huytking-utm-builder
+  Repo public: https://github.com/shirmtry/huytking-ideas-100
+  Website: https://shirmtry.github.io/huytking-ideas-100/tools/utm/
 
 - **IDEA-012 — Phòng thử tiêu đề A/B** (Hàng chờ)
   Đặt các tiêu đề cạnh nhau, ghi giả thuyết và số liệu người dùng nhập; lưu quyết định cho từng thử nghiệm.

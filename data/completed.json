@@ -164,5 +164,25 @@
     "deploymentConclusion": "success",
     "deploymentCommit": "126b51d1841f05edb13e7b54a55ed9c01e46fdb2",
     "deploymentId": 8999979789
+  },
+  {
+    "id": "IDEA-011",
+    "title": "Tạo link chiến dịch UTM",
+    "slug": "huytking-utm-builder",
+    "category": "Marketing & nội dung",
+    "summary": "Tạo và lưu URL chiến dịch, giữ query có sẵn, xuất CSV để bàn giao link theo kênh.",
+    "effort": "Nhỏ",
+    "status": "done",
+    "batch": "2027-01-01",
+    "repo": "https://github.com/shirmtry/huytking-ideas-100",
+    "website": "https://shirmtry.github.io/huytking-ideas-100/tools/utm/",
+    "verifiedAt": "2027-01-01T05:44:29.844Z",
+    "commit": "daef0d48d7d8aaae3a0964c2111e33d3fa47eb83",
+    "ciConclusion": "success",
+    "ciUrl": "https://github.com/shirmtry/huytking-ideas-100/actions/runs/53096075702",
+    "httpStatus": 200,
+    "deploymentConclusion": "success",
+    "deploymentCommit": "daef0d48d7d8aaae3a0964c2111e33d3fa47eb83",
+    "deploymentId": 9000073038
   }
 ]
